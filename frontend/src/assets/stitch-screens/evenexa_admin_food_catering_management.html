@@ -1,0 +1,436 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food &amp; Catering Management — EveNexa Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ivory': '#FAF8F2',
+        'soft-cream': '#F3EFE5',
+        'champagne-gold': '#C5A46D',
+        'charcoal': '#292723',
+        'warm-grey': '#77736B',
+        'soft-border': '#E9E2D5',
+        'primary': '#755A2A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#C5A46D',
+        'on-primary-container': '#292723',
+        'secondary': '#6B5C46',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F3EFE5',
+        'on-secondary-container': '#292723',
+        'surface': '#FAF8F2',
+        'on-surface': '#292723',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3EFE5',
+        'surface-container': '#EDE7DA',
+        'surface-container-high': '#E9E2D5',
+        'surface-variant': '#F3EFE5',
+        'on-surface-variant': '#5C5851',
+        'outline': '#77736B',
+        'outline-variant': '#E9E2D5',
+        'success': '#2E6B4E',
+        'on-success': '#FFFFFF',
+        'success-container': '#E6F2EC',
+        'on-success-container': '#1E4A35',
+        'warning': '#9A6715',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FBF1DF',
+        'on-warning-container': '#6B4509',
+        'error': '#A62B2B',
+        'on-error': '#FFFFFF',
+        'error-container': '#FBEAEA',
+        'on-error-container': '#7A1C1C',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md': ['42px', { lineHeight: '48px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md-mobile': ['30px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Lato:wght@400;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Shared Admin Sidebar -->
+  <aside class="hidden lg:flex w-64 bg-soft-cream border-r border-soft-border min-h-[1024px] flex-col justify-between p-gutter-lg shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col gap-gutter-lg">
+      <div class="flex items-center gap-gutter-sm pb-gutter-md border-b border-soft-border">
+        <span class="w-9 h-9 rounded-full bg-surface border border-champagne-gold flex items-center justify-center text-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">flare</span>
+        </span>
+        <div>
+          <span class="font-display text-headline-md text-on-surface block leading-none">EveNexa</span>
+          <span class="font-label text-label-md text-primary">Admin Console</span>
+        </div>
+      </div>
+
+      <nav aria-label="Admin Navigation" class="flex flex-col gap-1">
+        <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="../admin-calendar/AdminCalendar.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_month</span>
+          <span>Calendar</span>
+        </a>
+        <a href="../admin-bookings/AdminBookings.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">event_note</span>
+          <span>Bookings</span>
+        </a>
+        <a href="../admin-customers/AdminCustomers.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span>
+          <span>Customers</span>
+        </a>
+        <span class="font-label text-label-md text-on-surface-variant uppercase tracking-wider px-3 pt-gutter-md pb-1">Services</span>
+        <a href="#" class="flex items-center gap-gutter-sm px-3 py-2 rounded bg-champagne-gold text-charcoal font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">restaurant</span>
+          <span>Food &amp; Catering</span>
+        </a>
+        <a href="../admin-decoration/AdminDecoration.html" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-on-surface-variant hover:bg-surface font-body text-body-md">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_florist</span>
+          <span>Decoration</span>
+        </a>
+        <a href="../admin-lighting/AdminLighting.html" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-on-surface-variant hover:bg-surface font-body text-body-md">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">lightbulb</span>
+          <span>Lighting</span>
+        </a>
+        <a href="../admin-sound/AdminSoundSystem.html" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-on-surface-variant hover:bg-surface font-body text-body-md">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">speaker_group</span>
+          <span>Sound System</span>
+        </a>
+        <a href="../admin-services-pricing/AdminServicesPricing.html" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-on-surface-variant hover:bg-surface font-body text-body-md">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">sell</span>
+          <span>Services &amp; Pricing</span>
+        </a>
+        <span class="font-label text-label-md text-on-surface-variant uppercase tracking-wider px-3 pt-gutter-md pb-1">Finance</span>
+        <a href="#quotations" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-on-surface-variant hover:bg-surface font-body text-body-md">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">request_quote</span>
+          <span>Quotations</span>
+        </a>
+        <a href="#payments" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-on-surface-variant hover:bg-surface font-body text-body-md">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">payments</span>
+          <span>Payments</span>
+        </a>
+        <a href="#reports" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-on-surface-variant hover:bg-surface font-body text-body-md">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">bar_chart</span>
+          <span>Reports &amp; Settings</span>
+        </a>
+      </nav>
+    </div>
+
+    <a href="../admin-login/AdminLogin.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded border border-soft-border bg-surface text-on-surface hover:border-champagne-gold font-label text-label-lg">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+      <span>Sign Out</span>
+    </a>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="bg-surface border-b border-soft-border px-gutter-lg py-4 flex flex-wrap items-center justify-between gap-gutter-md">
+      <div>
+        <h1 class="font-headline text-headline-lg text-on-surface">Food &amp; Catering Management</h1>
+        <p class="font-body text-body-md text-on-surface-variant">Manage menu categories, Veg/Non-Veg dishes, per-person rates, and dish availability</p>
+      </div>
+      <div class="flex items-center gap-gutter-sm">
+        <button type="button" onclick="document.getElementById(&#39;add-dish-panel&#39;).classList.toggle(&#39;hidden&#39;)" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs bg-champagne-gold text-charcoal hover:bg-primary hover:text-on-primary px-gutter-lg py-3 rounded transition-colors duration-state-change ease-state-change whitespace-nowrap">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Add Menu Item</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="p-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Summary Strip -->
+      <section class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+        <div class="bg-surface-container-lowest border border-soft-border rounded-xl p-gutter-md">
+          <span class="font-label text-label-md text-on-surface-variant block">Active Dishes</span>
+          <span class="font-display text-headline-lg text-on-surface tabular-nums mt-1 block">42</span>
+        </div>
+        <div class="bg-surface-container-lowest border border-soft-border rounded-xl p-gutter-md">
+          <span class="font-label text-label-md text-success block">Vegetarian</span>
+          <span class="font-display text-headline-lg text-on-surface tabular-nums mt-1 block">26</span>
+        </div>
+        <div class="bg-surface-container-lowest border border-soft-border rounded-xl p-gutter-md">
+          <span class="font-label text-label-md text-primary block">Non-Vegetarian</span>
+          <span class="font-display text-headline-lg text-on-surface tabular-nums mt-1 block">16</span>
+        </div>
+        <div class="bg-surface-container-lowest border border-soft-border rounded-xl p-gutter-md">
+          <span class="font-label text-label-md text-warning block">Paused Items</span>
+          <span class="font-display text-headline-lg text-on-surface tabular-nums mt-1 block">3</span>
+        </div>
+      </section>
+
+      <!-- Collapsible Add Dish Panel -->
+      <section id="add-dish-panel" class="hidden bg-soft-cream border border-champagne-gold rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-on-surface">New Catering Item</h2>
+          <button type="button" onclick="document.getElementById(&#39;add-dish-panel&#39;).classList.add(&#39;hidden&#39;)" class="font-label text-label-md text-primary hover:underline">Close</button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter-md">
+          <div>
+            <label class="font-label text-label-md text-on-surface block mb-1">Dish Name</label>
+            <input type="text" placeholder="e.g., Malabar Prawns Roast" class="w-full rounded border-soft-border bg-surface text-body-md">
+          </div>
+          <div>
+            <label class="font-label text-label-md text-on-surface block mb-1">Category</label>
+            <select class="w-full rounded border-soft-border bg-surface text-body-md">
+              <option>Starters</option>
+              <option>Main Course</option>
+              <option>Biryani &amp; Rice</option>
+              <option>Desserts</option>
+            </select>
+          </div>
+          <div>
+            <label class="font-label text-label-md text-on-surface block mb-1">Dietary Type</label>
+            <select class="w-full rounded border-soft-border bg-surface text-body-md">
+              <option>Vegetarian</option>
+              <option>Non-Vegetarian</option>
+            </select>
+          </div>
+          <div>
+            <label class="font-label text-label-md text-on-surface block mb-1">Per-Person Rate (₹)</label>
+            <input type="number" placeholder="340" class="w-full rounded border-soft-border bg-surface text-body-md tabular-nums">
+          </div>
+        </div>
+        <div class="flex justify-end">
+          <button type="button" onclick="document.getElementById(&#39;add-dish-panel&#39;).classList.add(&#39;hidden&#39;)" class="px-gutter-lg py-3 rounded bg-champagne-gold text-charcoal font-label text-label-lg hover:bg-primary hover:text-on-primary">Save Dish</button>
+        </div>
+      </section>
+
+      <!-- Filters -->
+      <section class="bg-surface-container-lowest border border-soft-border rounded-xl p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <button type="button" data-filter="all" onclick="filterMenu(&#39;all&#39;, this)" class="menu-filter-btn px-3 py-1.5 rounded-full bg-champagne-gold text-charcoal font-label text-label-md">All Categories</button>
+          <button type="button" data-filter="Starters" onclick="filterMenu(&#39;Starters&#39;, this)" class="menu-filter-btn px-3 py-1.5 rounded-full bg-soft-cream text-on-surface-variant font-label text-label-md">Starters</button>
+          <button type="button" data-filter="Main Course" onclick="filterMenu(&#39;Main Course&#39;, this)" class="menu-filter-btn px-3 py-1.5 rounded-full bg-soft-cream text-on-surface-variant font-label text-label-md">Main Course</button>
+          <button type="button" data-filter="Biryani" onclick="filterMenu(&#39;Biryani&#39;, this)" class="menu-filter-btn px-3 py-1.5 rounded-full bg-soft-cream text-on-surface-variant font-label text-label-md">Biryani &amp; Rice</button>
+          <button type="button" data-filter="Desserts" onclick="filterMenu(&#39;Desserts&#39;, this)" class="menu-filter-btn px-3 py-1.5 rounded-full bg-soft-cream text-on-surface-variant font-label text-label-md">Desserts</button>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <select id="dietFilter" onchange="filterMenu(currentCategory)" class="rounded border-soft-border bg-surface text-body-md">
+            <option value="all">Veg &amp; Non-Veg</option>
+            <option value="Veg">Veg Only</option>
+            <option value="Non-Veg">Non-Veg Only</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Menu Catalog Table -->
+      <section class="bg-surface-container-lowest border border-soft-border rounded-xl shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full min-w-[780px] text-left border-collapse">
+            <thead class="bg-soft-cream border-b border-soft-border font-label text-label-md text-on-surface-variant">
+              <tr>
+                <th class="py-3.5 px-gutter-md">Dish</th>
+                <th class="py-3.5 px-gutter-md">Category</th>
+                <th class="py-3.5 px-gutter-md">Diet</th>
+                <th class="py-3.5 px-gutter-md">Pricing Model</th>
+                <th class="py-3.5 px-gutter-md">Rate</th>
+                <th class="py-3.5 px-gutter-md">Status</th>
+                <th class="py-3.5 px-gutter-md text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="menuTableBody" class="divide-y divide-soft-border font-body text-body-md">
+              <tr class="menu-row" data-cat="Starters" data-diet="Veg">
+                <td class="py-3.5 px-gutter-md">
+                  <div class="flex items-center gap-gutter-sm">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrAGg6LNLIjsBeqij4wzP0u_63ETsGTY3_QLV9NK0i2deogLGZ_GYCIb1uwtAT5xAnzDPcPWhfmeLZJm4arhP2UnKDEcAUO5jUMO6YAlzrcHq6chVD9SsrrNkNN-_pdkzkY3GwV_gj73Fx4XXZo4mSD4T8syLE7LMEa3TtoBl59aZ71Mab6OSj_iTRsDk0v96DcgPdGSzWnpWWRcHw1Xuy1MF8cuyR5rgA7hTXEhmWIrZRwhAPQPvC8" alt="Paneer Tikka Platter" class="w-12 h-12 rounded-md object-cover border border-soft-border shrink-0">
+                    <div>
+                      <p class="font-title text-title-md text-on-surface">Saffron Paneer Tikka</p>
+                      <p class="text-on-surface-variant text-label-md">Charcoal-grilled cottage cheese with mint chutney</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-3.5 px-gutter-md text-on-surface-variant">Starters</td>
+                <td class="py-3.5 px-gutter-md">
+                  <span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md">Veg</span>
+                </td>
+                <td class="py-3.5 px-gutter-md text-on-surface-variant">Per Person</td>
+                <td class="py-3.5 px-gutter-md font-mono text-mono-md tabular-nums">₹280</td>
+                <td class="py-3.5 px-gutter-md">
+                  <span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md">Available</span>
+                </td>
+                <td class="py-3.5 px-gutter-md text-right">
+                  <button type="button" onclick="toggleAvail(this)" class="font-label text-label-md text-primary hover:underline">Pause</button>
+                </td>
+              </tr>
+
+              <tr class="menu-row" data-cat="Biryani" data-diet="Non-Veg">
+                <td class="py-3.5 px-gutter-md">
+                  <div class="flex items-center gap-gutter-sm">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCOTCcPle9CFYl__nw82o8weHXEoQG7L5lctc8WUj7662_EMdD3-4sfqRNlqFn1JGOm3wRzNkLohU3yXIp9O36C3pr8bKQOr2VU-9Yrac9-NTujQluGXE8VlXLLUGqRd_51bG8Dyn6OBB_eMPCmglJ2En_2FSXAyYhY8UUL90MEYZBsYY7iHiZdqGg2rLNVv1O5Odu7kOYVjc61_ja2a3HRhHR2N-1KMzmO7GBPrBhXS0EMgHKT7Q" alt="Malabar Dum Biryani" class="w-12 h-12 rounded-md object-cover border border-soft-border shrink-0">
+                    <div>
+                      <p class="font-title text-title-md text-on-surface">Thalassery Chicken Dum Biryani</p>
+                      <p class="text-on-surface-variant text-label-md">Kaima rice, roasted cashews, caramelized shallots, raita</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-3.5 px-gutter-md text-on-surface-variant">Biryani &amp; Rice</td>
+                <td class="py-3.5 px-gutter-md">
+                  <span class="px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-md">Non-Veg</span>
+                </td>
+                <td class="py-3.5 px-gutter-md text-on-surface-variant">Per Person</td>
+                <td class="py-3.5 px-gutter-md font-mono text-mono-md tabular-nums">₹420</td>
+                <td class="py-3.5 px-gutter-md">
+                  <span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md">Available</span>
+                </td>
+                <td class="py-3.5 px-gutter-md text-right">
+                  <button type="button" onclick="toggleAvail(this)" class="font-label text-label-md text-primary hover:underline">Pause</button>
+                </td>
+              </tr>
+
+              <tr class="menu-row" data-cat="Main Course" data-diet="Veg">
+                <td class="py-3.5 px-gutter-md">
+                  <div class="flex items-center gap-gutter-sm">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrAXGEZLjKUurajhMSkYl6HDcHUSgTVuvD58sbBBlE0A8vRkHLj0yA70XQw4eHHg_JJqj3nNwOMPPMlhG5O6b4mdUfxDV2LM7JFP3dB1cwdZ_kSw85DpTcC_aousRXgLgP1l1fHERT8CjoMwiVkD2wCHkQRMw3XtAI0UBeSjF21Njdlr0qfghggDHiJjrAAZ3J8Trt7xBnccYRbjXHVemYRuwLAEjuCeSnnytih_mTGubWui4g" alt="Traditional Kerala Sadya" class="w-12 h-12 rounded-md object-cover border border-soft-border shrink-0">
+                    <div>
+                      <p class="font-title text-title-md text-on-surface">Royal Kerala Sadya Feast (22 Items)</p>
+                      <p class="text-on-surface-variant text-label-md">Banana-leaf service with Avial, Thoran, Sambar &amp; Ada Pradhaman</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-3.5 px-gutter-md text-on-surface-variant">Main Course</td>
+                <td class="py-3.5 px-gutter-md">
+                  <span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md">Veg</span>
+                </td>
+                <td class="py-3.5 px-gutter-md text-on-surface-variant">Per Person</td>
+                <td class="py-3.5 px-gutter-md font-mono text-mono-md tabular-nums">₹650</td>
+                <td class="py-3.5 px-gutter-md">
+                  <span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md">Available</span>
+                </td>
+                <td class="py-3.5 px-gutter-md text-right">
+                  <button type="button" onclick="toggleAvail(this)" class="font-label text-label-md text-primary hover:underline">Pause</button>
+                </td>
+              </tr>
+
+              <tr class="menu-row" data-cat="Desserts" data-diet="Veg">
+                <td class="py-3.5 px-gutter-md">
+                  <div class="flex items-center gap-gutter-sm">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrB01XfMy5Cd8r72mystbwdMS8zfxaJWMO3plx-bhJY47KEeUgW7drZgh14n549vdxb3Af1r68_tghTB8DRDjCyjWFiFadiCK1d4xw60hqDBz0KKgwBN4_nnM5cbt1ElXaI3hUFT0em6OejdIra4Ffc0PjYfl5_tNs5KFCHjiqFzaSKzcK1wiszKy2LZPtD2Yh7t7Y5_EZJUktTWeESH86DpGEnNppbsqciacYEbosFWMPS0knu5MZaN" alt="Gulab Jamun and Rasmalai" class="w-12 h-12 rounded-md object-cover border border-soft-border shrink-0">
+                    <div>
+                      <p class="font-title text-title-md text-on-surface">Saffron Rasmalai &amp; Warm Gulab Jamun</p>
+                      <p class="text-on-surface-variant text-label-md">Live dessert counter with pistachio garnish</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-3.5 px-gutter-md text-on-surface-variant">Desserts</td>
+                <td class="py-3.5 px-gutter-md">
+                  <span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md">Veg</span>
+                </td>
+                <td class="py-3.5 px-gutter-md text-on-surface-variant">Per Counter / 100 Guests</td>
+                <td class="py-3.5 px-gutter-md font-mono text-mono-md tabular-nums">₹18,000</td>
+                <td class="py-3.5 px-gutter-md">
+                  <span class="px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-md">Seasonal</span>
+                </td>
+                <td class="py-3.5 px-gutter-md text-right">
+                  <button type="button" onclick="toggleAvail(this)" class="font-label text-label-md text-primary hover:underline">Activate</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    var currentCategory = 'all';
+    function filterMenu(category, btn) {
+      currentCategory = category;
+      if (btn) {
+        document.querySelectorAll('.menu-filter-btn').forEach(function (el) {
+          el.className = 'menu-filter-btn px-3 py-1.5 rounded-full bg-soft-cream text-on-surface-variant font-label text-label-md';
+        });
+        btn.className = 'menu-filter-btn px-3 py-1.5 rounded-full bg-champagne-gold text-charcoal font-label text-label-md';
+      }
+      var diet = document.getElementById('dietFilter').value;
+      document.querySelectorAll('.menu-row').forEach(function (row) {
+        var catMatch = category === 'all' || row.getAttribute('data-cat') === category;
+        var dietMatch = diet === 'all' || row.getAttribute('data-diet') === diet;
+        row.style.display = (catMatch && dietMatch) ? '' : 'none';
+      });
+    }
+
+    function toggleAvail(btn) {
+      var row = btn.closest('tr');
+      var badge = row.querySelectorAll('td')[5].querySelector('span');
+      if (btn.textContent.trim() === 'Pause') {
+        badge.className = 'px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-md';
+        badge.textContent = 'Paused';
+        btn.textContent = 'Activate';
+      } else {
+        badge.className = 'px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md';
+        badge.textContent = 'Available';
+        btn.textContent = 'Pause';
+      }
+    }
+  </script>
+
+
+</body></html>

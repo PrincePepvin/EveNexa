@@ -1,0 +1,318 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Category — EveNexa Manual Planning</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ivory': '#FAF8F2',
+        'soft-cream': '#F3EFE5',
+        'champagne-gold': '#C5A46D',
+        'charcoal': '#292723',
+        'warm-grey': '#77736B',
+        'soft-border': '#E9E2D5',
+        'primary': '#755A2A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#C5A46D',
+        'on-primary-container': '#292723',
+        'secondary': '#6B5C46',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F3EFE5',
+        'on-secondary-container': '#292723',
+        'surface': '#FAF8F2',
+        'on-surface': '#292723',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3EFE5',
+        'surface-container': '#EDE7DA',
+        'surface-container-high': '#E9E2D5',
+        'surface-variant': '#F3EFE5',
+        'on-surface-variant': '#5C5851',
+        'outline': '#77736B',
+        'outline-variant': '#E9E2D5',
+        'success': '#2E6B4E',
+        'on-success': '#FFFFFF',
+        'success-container': '#E6F2EC',
+        'on-success-container': '#1E4A35',
+        'warning': '#9A6715',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FBF1DF',
+        'on-warning-container': '#6B4509',
+        'error': '#A62B2B',
+        'on-error': '#FFFFFF',
+        'error-container': '#FBEAEA',
+        'on-error-container': '#7A1C1C',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md': ['42px', { lineHeight: '48px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md-mobile': ['30px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Lato:wght@400;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Task Flow Header -->
+  <header class="sticky top-0 z-40 bg-surface border-b border-soft-border">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin h-20 flex items-center justify-between gap-gutter-md">
+      <a href="../homepage/EveNexaHomepage.html" class="flex items-center gap-gutter-sm">
+        <span class="w-9 h-9 rounded-full bg-soft-cream border border-champagne-gold flex items-center justify-center text-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">flare</span>
+        </span>
+        <span class="font-display text-headline-md text-on-surface tracking-tight">EveNexa</span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-gutter-sm">
+        <span class="font-label text-label-md text-primary bg-soft-cream px-3 py-1 rounded-full border border-champagne-gold">
+          Manual Planning · Step 1 of 6
+        </span>
+      </div>
+
+      <div class="flex items-center gap-gutter-md">
+        <span class="hidden sm:inline-flex items-center gap-1.5 font-label text-label-md text-on-surface-variant">
+          <span class="material-symbols-outlined text-title-md text-success" aria-hidden="true">cloud_done</span>
+          <span>Progress saved</span>
+        </span>
+        <a href="../customer-dashboard/CustomerDashboard.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary">
+          Save &amp; Exit
+        </a>
+      </div>
+    </div>
+
+    <!-- Step Progress Bar -->
+    <div class="bg-soft-cream border-t border-soft-border">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-2.5 flex items-center justify-between gap-gutter-sm overflow-x-auto">
+        <span class="font-label text-label-md text-primary whitespace-nowrap">1. Category</span>
+        <span class="text-outline">/</span>
+        <span class="font-label text-label-md text-on-surface-variant whitespace-nowrap">2. Details</span>
+        <span class="text-outline">/</span>
+        <span class="font-label text-label-md text-on-surface-variant whitespace-nowrap">3. Your Venue</span>
+        <span class="text-outline">/</span>
+        <span class="font-label text-label-md text-on-surface-variant whitespace-nowrap">4. Services</span>
+        <span class="text-outline">/</span>
+        <span class="font-label text-label-md text-on-surface-variant whitespace-nowrap">5. Customize</span>
+        <span class="text-outline">/</span>
+        <span class="font-label text-label-md text-on-surface-variant whitespace-nowrap">6. Review</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 py-section-sm">
+    <div class="max-w-5xl mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-xl">
+
+      <div class="flex flex-col gap-gutter-xs max-w-2xl">
+        <span class="font-label text-label-md text-primary uppercase tracking-wider">Step 1 · Event Category</span>
+        <h1 class="font-display text-display-md-mobile md:text-display-md text-on-surface text-balance">
+          What Celebration Are You Planning?
+        </h1>
+        <p class="font-body text-body-lg text-on-surface-variant">
+          Select the occasion type so we can tailor your planning checklist. You can change this anytime.
+        </p>
+      </div>
+
+      <!-- Validation Banner -->
+      <div id="categoryError" class="hidden rounded p-gutter-md bg-error-container text-on-error-container border border-error" role="alert">
+        <p class="font-body text-body-md">Please select an event category to continue.</p>
+      </div>
+
+      <!-- 7 Selectable Event Category Cards -->
+      <div id="categoryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md items-stretch">
+        <button type="button" onclick="pickCategory(this, &#39;Wedding&#39;)" class="category-card text-left bg-surface-container-lowest border border-soft-border hover:border-champagne-gold rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change ease-state-change cursor-pointer">
+          <div class="flex items-center justify-between">
+            <span class="w-11 h-11 rounded-lg bg-soft-cream border border-soft-border flex items-center justify-center text-primary">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">favorite</span>
+            </span>
+            <span class="check-icon hidden material-symbols-outlined text-title-lg text-primary" aria-hidden="true">check_circle</span>
+          </div>
+          <div>
+            <h2 class="font-headline text-headline-md text-on-surface">Wedding</h2>
+            <p class="font-body text-body-md text-on-surface-variant mt-1">Muhurtham, nikah, reception, sangeet, or multi-day celebrations.</p>
+          </div>
+        </button>
+
+        <button type="button" onclick="pickCategory(this, &#39;Birthday&#39;)" class="category-card text-left bg-surface-container-lowest border border-soft-border hover:border-champagne-gold rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change ease-state-change cursor-pointer">
+          <div class="flex items-center justify-between">
+            <span class="w-11 h-11 rounded-lg bg-soft-cream border border-soft-border flex items-center justify-center text-primary">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">cake</span>
+            </span>
+            <span class="check-icon hidden material-symbols-outlined text-title-lg text-primary" aria-hidden="true">check_circle</span>
+          </div>
+          <div>
+            <h2 class="font-headline text-headline-md text-on-surface">Birthday</h2>
+            <p class="font-body text-body-md text-on-surface-variant mt-1">First birthdays, milestone 50th/60th dinners, and family parties.</p>
+          </div>
+        </button>
+
+        <button type="button" onclick="pickCategory(this, &#39;Engagement&#39;)" class="category-card text-left bg-surface-container-lowest border border-soft-border hover:border-champagne-gold rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change ease-state-change cursor-pointer">
+          <div class="flex items-center justify-between">
+            <span class="w-11 h-11 rounded-lg bg-soft-cream border border-soft-border flex items-center justify-center text-primary">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">diamond</span>
+            </span>
+            <span class="check-icon hidden material-symbols-outlined text-title-lg text-primary" aria-hidden="true">check_circle</span>
+          </div>
+          <div>
+            <h2 class="font-headline text-headline-md text-on-surface">Engagement</h2>
+            <p class="font-body text-body-md text-on-surface-variant mt-1">Ring ceremonies, betrothal luncheons, and evening receptions.</p>
+          </div>
+        </button>
+
+        <button type="button" onclick="pickCategory(this, &#39;Anniversary&#39;)" class="category-card text-left bg-surface-container-lowest border border-soft-border hover:border-champagne-gold rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change ease-state-change cursor-pointer">
+          <div class="flex items-center justify-between">
+            <span class="w-11 h-11 rounded-lg bg-soft-cream border border-soft-border flex items-center justify-center text-primary">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">celebration</span>
+            </span>
+            <span class="check-icon hidden material-symbols-outlined text-title-lg text-primary" aria-hidden="true">check_circle</span>
+          </div>
+          <div>
+            <h2 class="font-headline text-headline-md text-on-surface">Anniversary</h2>
+            <p class="font-body text-body-md text-on-surface-variant mt-1">Silver, golden, and intimate family milestone gatherings.</p>
+          </div>
+        </button>
+
+        <button type="button" onclick="pickCategory(this, &#39;Church Functions&#39;)" class="category-card text-left bg-surface-container-lowest border border-soft-border hover:border-champagne-gold rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change ease-state-change cursor-pointer">
+          <div class="flex items-center justify-between">
+            <span class="w-11 h-11 rounded-lg bg-soft-cream border border-soft-border flex items-center justify-center text-primary">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">church</span>
+            </span>
+            <span class="check-icon hidden material-symbols-outlined text-title-lg text-primary" aria-hidden="true">check_circle</span>
+          </div>
+          <div>
+            <h2 class="font-headline text-headline-md text-on-surface">Church Functions</h2>
+            <p class="font-body text-body-md text-on-surface-variant mt-1">Baptisms, first communions, confirmations, and parish receptions.</p>
+          </div>
+        </button>
+
+        <button type="button" onclick="pickCategory(this, &#39;Puberty Ceremony&#39;)" class="category-card text-left bg-surface-container-lowest border border-soft-border hover:border-champagne-gold rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change ease-state-change cursor-pointer">
+          <div class="flex items-center justify-between">
+            <span class="w-11 h-11 rounded-lg bg-soft-cream border border-soft-border flex items-center justify-center text-primary">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">local_florist</span>
+            </span>
+            <span class="check-icon hidden material-symbols-outlined text-title-lg text-primary" aria-hidden="true">check_circle</span>
+          </div>
+          <div>
+            <h2 class="font-headline text-headline-md text-on-surface">Puberty Ceremony</h2>
+            <p class="font-body text-body-md text-on-surface-variant mt-1">Traditional coming-of-age ceremonies with floral decor and feast.</p>
+          </div>
+        </button>
+
+        <button type="button" onclick="pickCategory(this, &#39;Other&#39;)" class="category-card text-left bg-surface-container-lowest border border-soft-border hover:border-champagne-gold rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change ease-state-change cursor-pointer">
+          <div class="flex items-center justify-between">
+            <span class="w-11 h-11 rounded-lg bg-soft-cream border border-soft-border flex items-center justify-center text-primary">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">event</span>
+            </span>
+            <span class="check-icon hidden material-symbols-outlined text-title-lg text-primary" aria-hidden="true">check_circle</span>
+          </div>
+          <div>
+            <h2 class="font-headline text-headline-md text-on-surface">Other</h2>
+            <p class="font-body text-body-md text-on-surface-variant mt-1">Housewarmings, naming ceremonies, or custom family gatherings.</p>
+          </div>
+        </button>
+      </div>
+
+      <!-- Bottom Wizard Navigation -->
+      <div class="pt-gutter-lg border-t border-soft-border flex flex-wrap items-center justify-between gap-gutter-md">
+        <a href="../planning-mode/PlanningModeSelection.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-xs bg-surface-container-lowest text-on-surface border border-soft-border hover:border-champagne-gold hover:bg-soft-cream px-gutter-lg py-3 rounded transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Back</span>
+        </a>
+
+        <button type="button" onclick="continueNext()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs bg-champagne-gold text-charcoal hover:bg-primary hover:text-on-primary px-gutter-xl py-3 rounded transition-colors duration-state-change ease-state-change cursor-pointer">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Continue to Event Details</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+        </button>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    let selectedCategory = '';
+
+    function pickCategory(btn, name) {
+      selectedCategory = name;
+      document.getElementById('categoryError').classList.add('hidden');
+      document.querySelectorAll('.category-card').forEach((card) => {
+        card.classList.remove('border-champagne-gold', 'bg-soft-cream');
+        card.classList.add('border-soft-border', 'bg-surface-container-lowest');
+        card.querySelector('.check-icon').classList.add('hidden');
+      });
+      btn.classList.remove('border-soft-border', 'bg-surface-container-lowest');
+      btn.classList.add('border-champagne-gold', 'bg-soft-cream');
+      btn.querySelector('.check-icon').classList.remove('hidden');
+      try { sessionStorage.setItem('evenexa_category', name); } catch (e) {}
+    }
+
+    function continueNext() {
+      if (!selectedCategory) {
+        document.getElementById('categoryError').classList.remove('hidden');
+        return;
+      }
+      window.location.href = '../event-details/EventDetails.html';
+    }
+  </script>
+
+
+</body></html>

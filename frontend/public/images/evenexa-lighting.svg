@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-labelledby="title">
+  <title id="title">Warm event lighting canopy</title>
+  <defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#282b3c"/><stop offset="1" stop-color="#745d5a"/></linearGradient><radialGradient id="glow"><stop stop-color="#ffe8a4" stop-opacity=".85"/><stop offset="1" stop-color="#f7cf71" stop-opacity="0"/></radialGradient></defs>
+  <rect width="960" height="600" fill="url(#bg)"/><ellipse cx="480" cy="350" rx="360" ry="210" fill="url(#glow)"/>
+  <path d="M110 100Q480 260 850 100M160 65Q480 210 800 65M230 40Q480 155 730 40" fill="none" stroke="#c5a46d" stroke-width="5"/>
+  <g fill="#ffe5a0"><circle cx="150" cy="112" r="10"/><circle cx="242" cy="143" r="10"/><circle cx="340" cy="178" r="10"/><circle cx="480" cy="206" r="12"/><circle cx="620" cy="178" r="10"/><circle cx="718" cy="143" r="10"/><circle cx="810" cy="112" r="10"/></g>
+  <path d="M230 500V285l95 165 95-165v215M540 500V285l95 165 95-165v215" fill="none" stroke="#f2d89b" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>
+  <rect y="500" width="960" height="100" fill="#302b2d" opacity=".65"/>
+</svg>

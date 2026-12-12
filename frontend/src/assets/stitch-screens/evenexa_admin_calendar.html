@@ -1,0 +1,291 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Calendar — EveNexa</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ivory': '#FAF8F2',
+        'soft-cream': '#F3EFE5',
+        'champagne-gold': '#C5A46D',
+        'charcoal': '#292723',
+        'warm-grey': '#77736B',
+        'soft-border': '#E9E2D5',
+        'primary': '#755A2A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#C5A46D',
+        'on-primary-container': '#292723',
+        'secondary': '#6B5C46',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F3EFE5',
+        'on-secondary-container': '#292723',
+        'surface': '#FAF8F2',
+        'on-surface': '#292723',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3EFE5',
+        'surface-container': '#EDE7DA',
+        'surface-container-high': '#E9E2D5',
+        'surface-variant': '#F3EFE5',
+        'on-surface-variant': '#5C5851',
+        'outline': '#77736B',
+        'outline-variant': '#E9E2D5',
+        'success': '#2E6B4E',
+        'on-success': '#FFFFFF',
+        'success-container': '#E6F2EC',
+        'on-success-container': '#1E4A35',
+        'warning': '#9A6715',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FBF1DF',
+        'on-warning-container': '#6B4509',
+        'error': '#A62B2B',
+        'on-error': '#FFFFFF',
+        'error-container': '#FBEAEA',
+        'on-error-container': '#7A1C1C',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md': ['42px', { lineHeight: '48px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md-mobile': ['30px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Lato:wght@400;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Shared Admin Sidebar -->
+  <aside class="hidden lg:flex w-64 bg-soft-cream border-r border-soft-border min-h-[1024px] flex-col justify-between p-gutter-lg shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col gap-gutter-lg">
+      <div class="flex items-center gap-gutter-sm pb-gutter-md border-b border-soft-border">
+        <span class="w-9 h-9 rounded-full bg-surface border border-champagne-gold flex items-center justify-center text-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">flare</span>
+        </span>
+        <div>
+          <span class="font-display text-headline-md text-on-surface block leading-none">EveNexa</span>
+          <span class="font-label text-label-md text-primary">Admin Console</span>
+        </div>
+      </div>
+
+      <nav aria-label="Admin Navigation" class="flex flex-col gap-1">
+        <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="#" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded bg-champagne-gold text-charcoal font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_month</span>
+          <span>Calendar</span>
+        </a>
+        <a href="../admin-bookings/AdminBookings.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">event_note</span>
+          <span>Bookings</span>
+        </a>
+        <a href="../admin-customers/AdminCustomers.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span>
+          <span>Customers</span>
+        </a>
+      </nav>
+    </div>
+
+    <a href="../admin-login/AdminLogin.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded border border-soft-border bg-surface text-on-surface hover:border-champagne-gold font-label text-label-lg">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+      <span>Sign Out</span>
+    </a>
+  </aside>
+
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="bg-surface border-b border-soft-border px-gutter-lg py-4 flex flex-wrap items-center justify-between gap-gutter-md">
+      <div>
+        <h1 class="font-headline text-headline-lg text-on-surface">Service Schedule Calendar</h1>
+        <p class="font-body text-body-md text-on-surface-variant">Represents EveNexa service capacity and schedule—never venue reservation.</p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-gutter-sm">
+        <div class="inline-flex rounded border border-soft-border bg-surface-container-lowest p-1">
+          <button type="button" class="px-3 py-1 rounded bg-champagne-gold text-charcoal font-label text-label-md">Month</button>
+          <button type="button" class="px-3 py-1 rounded text-on-surface-variant font-label text-label-md">Week</button>
+          <button type="button" class="px-3 py-1 rounded text-on-surface-variant font-label text-label-md">Day</button>
+        </div>
+        <button type="button" class="px-3 py-2 rounded border border-soft-border bg-surface-container-lowest font-label text-label-md">Prev</button>
+        <button type="button" class="px-3 py-2 rounded border border-soft-border bg-surface-container-lowest font-label text-label-md">Today</button>
+        <button type="button" class="px-3 py-2 rounded border border-soft-border bg-surface-container-lowest font-label text-label-md">Next</button>
+        <input type="month" value="2026-11" aria-label="Select month" class="rounded border border-soft-border bg-surface-container-lowest px-3 py-1.5 font-mono text-mono-md text-on-surface">
+      </div>
+    </header>
+
+    <main class="p-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+      <!-- Calendar Grid -->
+      <section class="lg:col-span-8 bg-surface-container-lowest border border-soft-border rounded-xl p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <!-- Legend -->
+        <div class="flex flex-wrap items-center gap-gutter-md pb-gutter-sm border-b border-soft-border">
+          <span class="inline-flex items-center gap-1.5 font-label text-label-md text-on-surface"><span class="w-3 h-3 rounded-full bg-success"></span> Confirmed</span>
+          <span class="inline-flex items-center gap-1.5 font-label text-label-md text-on-surface"><span class="w-3 h-3 rounded-full bg-warning"></span> Pending</span>
+          <span class="inline-flex items-center gap-1.5 font-label text-label-md text-on-surface"><span class="w-3 h-3 rounded-full bg-error"></span> Blocked / Unavailable</span>
+          <span class="inline-flex items-center gap-1.5 font-label text-label-md text-on-surface"><span class="w-3 h-3 rounded-full bg-outline"></span> Cancelled</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <div class="min-w-[640px] flex flex-col gap-2">
+            <div class="grid grid-cols-7 gap-2 text-center font-label text-label-md text-on-surface-variant">
+              <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+            </div>
+
+            <div class="grid grid-cols-7 gap-2 font-body text-body-md">
+              <div class="min-h-[84px] p-2 rounded border border-soft-border bg-surface text-on-surface-variant">9</div>
+              <div class="min-h-[84px] p-2 rounded border border-soft-border bg-surface text-on-surface-variant">10</div>
+              <div class="min-h-[84px] p-2 rounded border border-soft-border bg-surface text-on-surface-variant">11</div>
+              <div class="min-h-[84px] p-2 rounded border border-soft-border bg-surface flex flex-col gap-1">
+                <span>12</span>
+                <button type="button" onclick="showCalDetail(&#39;Blocked&#39;)" class="text-left px-1.5 py-0.5 rounded bg-error-container text-on-error-container font-label text-label-md cursor-pointer">Blocked</button>
+              </div>
+              <div class="min-h-[84px] p-2 rounded border border-soft-border bg-surface flex flex-col gap-1">
+                <span>13</span>
+                <button type="button" onclick="showCalDetail(&#39;Pending&#39;)" class="text-left px-1.5 py-0.5 rounded bg-warning-container text-on-warning-container font-label text-label-md cursor-pointer">Sangeet</button>
+              </div>
+              <div class="min-h-[84px] p-2 rounded border border-champagne-gold bg-soft-cream flex flex-col gap-1">
+                <span class="font-bold text-primary">14</span>
+                <button type="button" onclick="showCalDetail(&#39;Confirmed&#39;)" class="text-left px-1.5 py-0.5 rounded bg-success-container text-on-success-container font-label text-label-md cursor-pointer">Wedding</button>
+              </div>
+              <div class="min-h-[84px] p-2 rounded border border-soft-border bg-surface flex flex-col gap-1">
+                <span>15</span>
+                <button type="button" onclick="showCalDetail(&#39;Cancelled&#39;)" class="text-left px-1.5 py-0.5 rounded bg-soft-cream text-on-surface-variant font-label text-label-md cursor-pointer">Cancelled</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Event Detail Inspector -->
+      <aside class="lg:col-span-4 bg-surface-container-lowest border border-champagne-gold rounded-xl p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between pb-gutter-sm border-b border-soft-border">
+          <h2 class="font-headline text-headline-md text-on-surface">Schedule Details</h2>
+          <span id="calStatusBadge" class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md">Confirmed</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm font-body text-body-md">
+          <p><strong class="text-on-surface">Customer:</strong> <span id="calCustomer">Ananya Krishnan</span></p>
+          <p><strong class="text-on-surface">Category:</strong> <span id="calCategory">Wedding</span></p>
+          <p><strong class="text-on-surface">Date &amp; Time:</strong> <span id="calDate">14 Nov 2026 · 6:00 PM – 11:00 PM</span></p>
+          <p><strong class="text-on-surface">Guest Count:</strong> <span id="calGuests" class="tabular-nums">450 Guests</span></p>
+          <div class="bg-soft-cream rounded p-gutter-sm">
+            <span class="font-label text-label-md text-primary block">Customer-Arranged Venue</span>
+            <p id="calVenue" class="text-on-surface">Taj Malabar Convention Centre, Willingdon Island, Kochi</p>
+          </div>
+          <p><strong class="text-on-surface">Selected Services:</strong> <span id="calServices">Food &amp; Catering, Decoration, Lighting</span></p>
+          <p><strong class="text-on-surface">Approved Quotation:</strong> <span id="calQuote" class="font-mono tabular-nums">₹4,85,000</span></p>
+          <p><strong class="text-on-surface">Payment Status:</strong> <span id="calPayment">20% Advance Paid (₹97,000)</span></p>
+        </div>
+      </aside>
+
+    </main>
+  </div>
+
+  <script>
+    function showCalDetail(status) {
+      const badge = document.getElementById('calStatusBadge');
+      badge.textContent = status;
+      badge.className = 'px-2.5 py-1 rounded-full font-label text-label-md ';
+      if (status === 'Confirmed') {
+        badge.className += 'bg-success-container text-on-success-container';
+        document.getElementById('calCustomer').textContent = 'Ananya Krishnan';
+        document.getElementById('calCategory').textContent = 'Wedding';
+        document.getElementById('calDate').textContent = '14 Nov 2026 · 6:00 PM – 11:00 PM';
+        document.getElementById('calGuests').textContent = '450 Guests';
+        document.getElementById('calServices').textContent = 'Food & Catering, Decoration, Lighting';
+        document.getElementById('calQuote').textContent = '₹4,85,000';
+        document.getElementById('calPayment').textContent = '20% Advance Paid (₹97,000)';
+      } else if (status === 'Pending') {
+        badge.className += 'bg-warning-container text-on-warning-container';
+        document.getElementById('calCustomer').textContent = 'Karthik Nair';
+        document.getElementById('calCategory').textContent = 'Engagement';
+        document.getElementById('calDate').textContent = '13 Nov 2026 · 7:00 PM – 10:30 PM';
+        document.getElementById('calGuests').textContent = '220 Guests';
+        document.getElementById('calServices').textContent = 'Decoration, Sound System';
+        document.getElementById('calQuote').textContent = 'Quotation Pending';
+        document.getElementById('calPayment').textContent = 'Unpaid';
+      } else if (status === 'Blocked') {
+        badge.className += 'bg-error-container text-on-error-container';
+        document.getElementById('calCustomer').textContent = 'Internal Maintenance';
+        document.getElementById('calCategory').textContent = 'Capacity Blocked';
+        document.getElementById('calDate').textContent = '12 Nov 2026 · All Day';
+        document.getElementById('calGuests').textContent = '—';
+        document.getElementById('calServices').textContent = 'All 4 Services Unavailable';
+        document.getElementById('calQuote').textContent = '—';
+        document.getElementById('calPayment').textContent = '—';
+      } else {
+        badge.className += 'bg-soft-cream text-on-surface-variant';
+        document.getElementById('calCustomer').textContent = 'Rohan Verma';
+        document.getElementById('calCategory').textContent = 'Birthday';
+        document.getElementById('calDate').textContent = '15 Nov 2026 · 6:00 PM';
+        document.getElementById('calGuests').textContent = '120 Guests';
+        document.getElementById('calServices').textContent = 'Food & Catering';
+        document.getElementById('calQuote').textContent = '₹84,000';
+        document.getElementById('calPayment').textContent = 'Cancelled by Customer';
+      }
+    }
+  </script>
+
+
+</body></html>

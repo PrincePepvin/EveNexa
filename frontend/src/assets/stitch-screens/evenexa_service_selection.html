@@ -1,0 +1,370 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Service Selection — EveNexa Manual Planning</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ivory': '#FAF8F2',
+        'soft-cream': '#F3EFE5',
+        'champagne-gold': '#C5A46D',
+        'charcoal': '#292723',
+        'warm-grey': '#77736B',
+        'soft-border': '#E9E2D5',
+        'primary': '#755A2A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#C5A46D',
+        'on-primary-container': '#292723',
+        'secondary': '#6B5C46',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F3EFE5',
+        'on-secondary-container': '#292723',
+        'surface': '#FAF8F2',
+        'on-surface': '#292723',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3EFE5',
+        'surface-container': '#EDE7DA',
+        'surface-container-high': '#E9E2D5',
+        'surface-variant': '#F3EFE5',
+        'on-surface-variant': '#5C5851',
+        'outline': '#77736B',
+        'outline-variant': '#E9E2D5',
+        'success': '#2E6B4E',
+        'on-success': '#FFFFFF',
+        'success-container': '#E6F2EC',
+        'on-success-container': '#1E4A35',
+        'warning': '#9A6715',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FBF1DF',
+        'on-warning-container': '#6B4509',
+        'error': '#A62B2B',
+        'on-error': '#FFFFFF',
+        'error-container': '#FBEAEA',
+        'on-error-container': '#7A1C1C',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md': ['42px', { lineHeight: '48px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md-mobile': ['30px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Lato:wght@400;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Task Flow Header -->
+  <header class="sticky top-0 z-40 bg-surface border-b border-soft-border">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin h-20 flex items-center justify-between gap-gutter-md">
+      <a href="../homepage/EveNexaHomepage.html" class="flex items-center gap-gutter-sm">
+        <span class="w-9 h-9 rounded-full bg-soft-cream border border-champagne-gold flex items-center justify-center text-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">flare</span>
+        </span>
+        <span class="font-display text-headline-md text-on-surface tracking-tight">EveNexa</span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-gutter-sm">
+        <span class="font-label text-label-md text-primary bg-soft-cream px-3 py-1 rounded-full border border-champagne-gold">
+          Manual Planning · Step 4 of 6
+        </span>
+      </div>
+
+      <div class="flex items-center gap-gutter-md">
+        <span class="hidden sm:inline-flex items-center gap-1.5 font-label text-label-md text-on-surface-variant">
+          <span class="material-symbols-outlined text-title-md text-success" aria-hidden="true">cloud_done</span>
+          <span>Progress saved</span>
+        </span>
+        <a href="../customer-dashboard/CustomerDashboard.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary">
+          Save &amp; Exit
+        </a>
+      </div>
+    </div>
+
+    <div class="bg-soft-cream border-t border-soft-border">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-2.5 flex items-center justify-between gap-gutter-sm overflow-x-auto">
+        <a href="../event-category/EventCategory.html" class="font-label text-label-md text-on-surface-variant hover:text-primary whitespace-nowrap">1. Category</a>
+        <span class="text-outline">/</span>
+        <a href="../event-details/EventDetails.html" class="font-label text-label-md text-on-surface-variant hover:text-primary whitespace-nowrap">2. Details</a>
+        <span class="text-outline">/</span>
+        <a href="../customer-venue/CustomerVenueDetails.html" class="font-label text-label-md text-on-surface-variant hover:text-primary whitespace-nowrap">3. Your Venue</a>
+        <span class="text-outline">/</span>
+        <span class="font-label text-label-md text-primary whitespace-nowrap">4. Services</span>
+        <span class="text-outline">/</span>
+        <span class="font-label text-label-md text-on-surface-variant whitespace-nowrap">5. Customize</span>
+        <span class="text-outline">/</span>
+        <span class="font-label text-label-md text-on-surface-variant whitespace-nowrap">6. Review</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 py-section-sm">
+    <div class="max-w-6xl mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-xl">
+
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs max-w-2xl">
+          <span class="font-label text-label-md text-primary uppercase tracking-wider">Step 4 · Service Selection</span>
+          <h1 class="font-display text-display-md-mobile md:text-display-md text-on-surface text-balance">
+            Select Only the Services You Require
+          </h1>
+          <p class="font-body text-body-lg text-on-surface-variant">
+            None of the services are pre-selected. Choose one or more of EveNexa’s four core services and customize each to your celebration.
+          </p>
+        </div>
+
+        <div class="bg-soft-cream border border-soft-border rounded-lg px-gutter-md py-3 flex items-center gap-gutter-sm">
+          <span class="font-label text-label-md text-on-surface-variant">Selected:</span>
+          <span id="selectedCountBadge" class="font-mono text-mono-md text-primary tabular-nums">0 of 4 Services</span>
+        </div>
+      </div>
+
+      <div id="serviceError" class="hidden rounded p-gutter-md bg-error-container text-on-error-container border border-error" role="alert">
+        <p class="font-body text-body-md">Please select at least one service to customize and continue.</p>
+      </div>
+
+      <!-- Exactly Four Selectable Service Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+
+        <!-- 1. Food & Catering -->
+        <article id="card-food" class="service-card bg-surface-container-lowest border border-soft-border rounded-xl overflow-hidden shadow-sm flex flex-col h-full transition-colors duration-state-change ease-state-change">
+          <div class="relative">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCQeKTac3d6wGB7KTKuEP6cTrBM95wFEOXUkylchxEis_gW1zp9XP9AZqKIPwV5s8XgnTUPSJx-_6jbeL_eRpOOpcwSJzSK3D9FFLdDGFqbLcmiFRNdn1xaBPLZ2HUJhyOqgIswNPgvG859gw3ApAHhgSZhaqRdQx3oqRVkuLaDUI4k2mtchUChWNj4MCPeGTQi68AAPiYah5PIFvY4kSpu3pVxY_KDGQVjoAjrHQiunwQ0s1bEgGdv6Sm5" alt="Luxury Indian wedding catering buffet" class="w-full h-56 object-cover">
+            <span class="status-pill hidden absolute top-3 right-3 px-3 py-1 rounded-full bg-champagne-gold text-charcoal font-label text-label-md">Selected</span>
+          </div>
+          <div class="p-gutter-lg flex flex-col flex-1 justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-xs text-primary">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">restaurant</span>
+                <h2 class="font-headline text-headline-md text-on-surface">Food &amp; Catering</h2>
+              </div>
+              <p class="font-body text-body-md text-on-surface-variant">
+                Vegetarian and non-vegetarian menus across breakfast, lunch, dinner, starters, desserts, and beverages—calculated per guest.
+              </p>
+            </div>
+            <div class="pt-gutter-md border-t border-soft-border flex flex-wrap items-center justify-between gap-gutter-sm">
+              <button type="button" onclick="toggleService(&#39;food&#39;, this)" class="select-btn inline-flex items-center justify-center gap-gutter-xs bg-surface border border-soft-border hover:border-champagne-gold text-on-surface px-gutter-lg py-2.5 rounded font-label text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_circle_outline</span>
+                <span>Select Service</span>
+              </button>
+              <a href="#customize-food" class="customize-link hidden font-label text-label-lg text-primary hover:text-on-surface inline-flex items-center gap-1">
+                <span>Customize Menu</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. Decoration -->
+        <article id="card-decoration" class="service-card bg-surface-container-lowest border border-soft-border rounded-xl overflow-hidden shadow-sm flex flex-col h-full transition-colors duration-state-change ease-state-change">
+          <div class="relative">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA63c-Zv5LaFIQTSa0TblURmq46IqWqOXBkuip1ozZqJYD5Y443rmn4mleyvang0C4q0dahzK9P_kRhOuzXQBjlQw1CfqKQA7RPzR4tC69XFiMqkvh724DqCCIzD9FJDPzcCvfeUzdOTysMW_4Ow3F7eS9j08XTeL4Hcl8SSYJ07gXknRZFebRgt7zFIAn6OFtxKGsURGVCzUPBVChc8BCBYX3a8EHMPUA5UodLb8E4e2SAGNod6CyYfHjNEd0" alt="Bespoke Indian wedding stage decoration" class="w-full h-56 object-cover">
+            <span class="status-pill hidden absolute top-3 right-3 px-3 py-1 rounded-full bg-champagne-gold text-charcoal font-label text-label-md">Selected</span>
+          </div>
+          <div class="p-gutter-lg flex flex-col flex-1 justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-xs text-primary">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">local_florist</span>
+                <h2 class="font-headline text-headline-md text-on-surface">Decoration</h2>
+              </div>
+              <p class="font-body text-body-md text-on-surface-variant">
+                Stage decoration, fresh floral arrangements, grand entrance arches, table styling, and cohesive event themes.
+              </p>
+            </div>
+            <div class="pt-gutter-md border-t border-soft-border flex flex-wrap items-center justify-between gap-gutter-sm">
+              <button type="button" onclick="toggleService(&#39;decoration&#39;, this)" class="select-btn inline-flex items-center justify-center gap-gutter-xs bg-surface border border-soft-border hover:border-champagne-gold text-on-surface px-gutter-lg py-2.5 rounded font-label text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_circle_outline</span>
+                <span>Select Service</span>
+              </button>
+              <a href="#customize-decoration" class="customize-link hidden font-label text-label-lg text-primary hover:text-on-surface inline-flex items-center gap-1">
+                <span>Customize Decor</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. Lighting -->
+        <article id="card-lighting" class="service-card bg-surface-container-lowest border border-soft-border rounded-xl overflow-hidden shadow-sm flex flex-col h-full transition-colors duration-state-change ease-state-change">
+          <div class="relative">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD3GhEX1Z3BdivYi0ujtWZtcKe9i3aeP_d6cOQul5lIu_K1UZNcPPF1INBeArUtvxCl2yD-WsxzuPGgXlsiuqBeu7x8h9sLDrfiIxI8UwQWnPg3u-m_fEEgN7egWrR7Wa2pvWDYcf_Pxs52usWGPL_V1d-YeXlcE-9YJ4hyVE3u1930Rbpd8TPnlcq7Nmk5l3VpC81t4keUoozyoaoNxdAsVbAE06fmVTornBMwSdW4oZxseN3E1tDGIRlN" alt="Warm champagne-gold fairy light canopy" class="w-full h-56 object-cover">
+            <span class="status-pill hidden absolute top-3 right-3 px-3 py-1 rounded-full bg-champagne-gold text-charcoal font-label text-label-md">Selected</span>
+          </div>
+          <div class="p-gutter-lg flex flex-col flex-1 justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-xs text-primary">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">lightbulb</span>
+                <h2 class="font-headline text-headline-md text-on-surface">Lighting</h2>
+              </div>
+              <p class="font-body text-body-md text-on-surface-variant">
+                Stage lighting, warm ambient washes, decorative fairy canopies, and complete lighting packages.
+              </p>
+            </div>
+            <div class="pt-gutter-md border-t border-soft-border flex flex-wrap items-center justify-between gap-gutter-sm">
+              <button type="button" onclick="toggleService(&#39;lighting&#39;, this)" class="select-btn inline-flex items-center justify-center gap-gutter-xs bg-surface border border-soft-border hover:border-champagne-gold text-on-surface px-gutter-lg py-2.5 rounded font-label text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_circle_outline</span>
+                <span>Select Service</span>
+              </button>
+              <a href="#customize-lighting" class="customize-link hidden font-label text-label-lg text-primary hover:text-on-surface inline-flex items-center gap-1">
+                <span>Customize Lighting</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. Sound System -->
+        <article id="card-sound" class="service-card bg-surface-container-lowest border border-soft-border rounded-xl overflow-hidden shadow-sm flex flex-col h-full transition-colors duration-state-change ease-state-change">
+          <div class="relative">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCXMhpW8q_EzlXFf27Eioxi_3o5v66lGnfDMKCIP89_E1kBmHPKDoYQ6J39dMJpLwubE_wGSnORd6xb1b9gCYkV7KHOEvsMaL7AqMTEJOh7Liy3WLKMJAShcEXuGfgylsARgtNKGjZzwFbRYpDxWcfLf5aaige8V79sjha8QIjsFAeY_iRM6lQegh6gIvbMFh0JmYk2XRzAz2QlatA5DE0W7-nhZH1KhNpRczdLVmBiVyn7XWUplKg0" alt="Sleek professional line-array speakers and audio setup" class="w-full h-56 object-cover">
+            <span class="status-pill hidden absolute top-3 right-3 px-3 py-1 rounded-full bg-champagne-gold text-charcoal font-label text-label-md">Selected</span>
+          </div>
+          <div class="p-gutter-lg flex flex-col flex-1 justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-xs text-primary">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">speaker_group</span>
+                <h2 class="font-headline text-headline-md text-on-surface">Sound System</h2>
+              </div>
+              <p class="font-body text-body-md text-on-surface-variant">
+                Speaker setups, wireless microphones, audio mixing consoles, and calibrated sound packages.
+              </p>
+            </div>
+            <div class="pt-gutter-md border-t border-soft-border flex flex-wrap items-center justify-between gap-gutter-sm">
+              <button type="button" onclick="toggleService(&#39;sound&#39;, this)" class="select-btn inline-flex items-center justify-center gap-gutter-xs bg-surface border border-soft-border hover:border-champagne-gold text-on-surface px-gutter-lg py-2.5 rounded font-label text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_circle_outline</span>
+                <span>Select Service</span>
+              </button>
+              <a href="#customize-sound" class="customize-link hidden font-label text-label-lg text-primary hover:text-on-surface inline-flex items-center gap-1">
+                <span>Customize Sound</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Bottom Wizard Navigation -->
+      <div class="pt-gutter-lg border-t border-soft-border flex flex-wrap items-center justify-between gap-gutter-md">
+        <a href="../customer-venue/CustomerVenueDetails.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-xs bg-surface-container-lowest text-on-surface border border-soft-border hover:border-champagne-gold hover:bg-soft-cream px-gutter-lg py-3 rounded transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Back</span>
+        </a>
+
+        <button type="button" onclick="continueServices()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs bg-champagne-gold text-charcoal hover:bg-primary hover:text-on-primary px-gutter-xl py-3 rounded transition-colors duration-state-change ease-state-change cursor-pointer">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Customize Selected Services</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+        </button>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    const selectedServices = new Set();
+
+    function toggleService(key, btn) {
+      const card = document.getElementById('card-' + key);
+      const pill = card.querySelector('.status-pill');
+      const customizeLink = card.querySelector('.customize-link');
+      const icon = btn.querySelector('.material-symbols-outlined');
+      const label = btn.querySelector('span:last-child');
+
+      document.getElementById('serviceError').classList.add('hidden');
+
+      if (selectedServices.has(key)) {
+        selectedServices.delete(key);
+        card.classList.remove('border-champagne-gold');
+        card.classList.add('border-soft-border');
+        pill.classList.add('hidden');
+        customizeLink.classList.add('hidden');
+        btn.classList.remove('bg-champagne-gold', 'text-charcoal', 'border-champagne-gold');
+        btn.classList.add('bg-surface', 'text-on-surface', 'border-soft-border');
+        icon.textContent = 'add_circle_outline';
+        label.textContent = 'Select Service';
+      } else {
+        selectedServices.add(key);
+        card.classList.remove('border-soft-border');
+        card.classList.add('border-champagne-gold');
+        pill.classList.remove('hidden');
+        customizeLink.classList.remove('hidden');
+        btn.classList.remove('bg-surface', 'text-on-surface', 'border-soft-border');
+        btn.classList.add('bg-champagne-gold', 'text-charcoal', 'border-champagne-gold');
+        icon.textContent = 'check_circle';
+        label.textContent = 'Selected';
+      }
+
+      document.getElementById('selectedCountBadge').textContent = selectedServices.size + ' of 4 Services';
+    }
+
+    function continueServices() {
+      if (selectedServices.size === 0) {
+        document.getElementById('serviceError').classList.remove('hidden');
+        return;
+      }
+      try { sessionStorage.setItem('evenexa_services', JSON.stringify(Array.from(selectedServices))); } catch (e) {}
+    }
+  </script>
+
+
+</body></html>

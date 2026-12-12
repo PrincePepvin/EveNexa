@@ -1,0 +1,321 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Customer Account — EveNexa</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ivory': '#FAF8F2',
+        'soft-cream': '#F3EFE5',
+        'champagne-gold': '#C5A46D',
+        'charcoal': '#292723',
+        'warm-grey': '#77736B',
+        'soft-border': '#E9E2D5',
+        'primary': '#755A2A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#C5A46D',
+        'on-primary-container': '#292723',
+        'secondary': '#6B5C46',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F3EFE5',
+        'on-secondary-container': '#292723',
+        'surface': '#FAF8F2',
+        'on-surface': '#292723',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3EFE5',
+        'surface-container': '#EDE7DA',
+        'surface-container-high': '#E9E2D5',
+        'surface-variant': '#F3EFE5',
+        'on-surface-variant': '#5C5851',
+        'outline': '#77736B',
+        'outline-variant': '#E9E2D5',
+        'success': '#2E6B4E',
+        'on-success': '#FFFFFF',
+        'success-container': '#E6F2EC',
+        'on-success-container': '#1E4A35',
+        'warning': '#9A6715',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FBF1DF',
+        'on-warning-container': '#6B4509',
+        'error': '#A62B2B',
+        'on-error': '#FFFFFF',
+        'error-container': '#FBEAEA',
+        'on-error-container': '#7A1C1C',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md': ['42px', { lineHeight: '48px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md-mobile': ['30px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Lato:wght@400;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Minimal Auth Header -->
+  <header class="bg-surface border-b border-soft-border">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin h-20 flex items-center justify-between gap-gutter-md">
+      <a href="../homepage/EveNexaHomepage.html" class="flex items-center gap-gutter-sm">
+        <span class="w-9 h-9 rounded-full bg-soft-cream border border-champagne-gold flex items-center justify-center text-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">flare</span>
+        </span>
+        <span class="font-display text-headline-md text-on-surface tracking-tight">EveNexa</span>
+      </a>
+
+      <a href="../homepage/EveNexaHomepage.html" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        <span>Back to Homepage</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1 py-section-sm md:py-section-lg flex items-center">
+    <div class="max-w-6xl mx-auto px-gutter-md md:px-page-margin w-full grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
+
+      <!-- Left Editorial Context Panel (Desktop) -->
+      <aside class="hidden lg:flex lg:col-span-5 bg-soft-cream border border-soft-border rounded-xl p-gutter-xl flex-col justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-md">
+          <!-- COMPONENT: badge-status -->
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="self-start inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-soft-cream border border-champagne-gold text-primary">
+            <span class="font-label text-label-md" data-design-text-token="label-md">Customer Portal</span>
+          </span>
+
+          <h1 class="font-display text-display-md text-on-surface text-balance">
+            Begin Planning Your Celebration
+          </h1>
+          <p class="font-body text-body-lg text-on-surface-variant text-pretty">
+            Create your EveNexa account to save event plans, switch freely between Manual and AI planning, review itemized quotations, and track your booking progress.
+          </p>
+        </div>
+
+        <div class="bg-surface-container-lowest border border-soft-border rounded-lg p-gutter-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrA63c-Zv5LaFIQTSa0TblURmq46IqWqOXBkuip1ozZqJYD5Y443rmn4mleyvang0C4q0dahzK9P_kRhOuzXQBjlQw1CfqKQA7RPzR4tC69XFiMqkvh724DqCCIzD9FJDPzcCvfeUzdOTysMW_4Ow3F7eS9j08XTeL4Hcl8SSYJ07gXknRZFebRgt7zFIAn6OFtxKGsURGVCzUPBVChc8BCBYX3a8EHMPUA5UodLb8E4e2SAGNod6CyYfHjNEd0" alt="Luxury Indian wedding stage decoration with ivory linen drapery and cream roses" class="w-full h-56 object-cover rounded">
+          <div class="p-gutter-md flex flex-col gap-gutter-xs">
+            <p class="font-title text-title-md text-on-surface">Four Curated Services, Your Venue</p>
+            <p class="font-body text-body-md text-on-surface-variant">
+              Food &amp; Catering, Decoration, Lighting, and Sound System tailored to the venue you have arranged.
+            </p>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right Registration Card -->
+      <section class="lg:col-span-7 bg-surface-container-lowest border border-soft-border rounded-xl p-gutter-lg md:p-gutter-xl shadow-sm flex flex-col justify-center">
+        <div class="flex flex-col gap-gutter-lg max-w-xl w-full mx-auto">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-lg text-on-surface">Create Your Account</h2>
+            <p class="font-body text-body-md text-on-surface-variant">
+              Enter your details below to register as an EveNexa customer.
+            </p>
+          </div>
+
+          <!-- Feedback Banner -->
+          <div id="formBanner" class="hidden rounded p-gutter-md border" role="alert">
+            <p id="formBannerText" class="font-body text-body-md"></p>
+          </div>
+
+          <form id="registrationForm" class="flex flex-col gap-gutter-md" novalidate>
+            <!-- Full Name -->
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="fullName" class="font-label text-label-lg text-on-surface">
+                Full Name <span class="text-error">*</span>
+              </label>
+              <input id="fullName" name="fullName" type="text" required placeholder="e.g., Ananya Krishnan" class="w-full rounded bg-surface border border-soft-border px-gutter-md py-3 font-body text-body-md text-on-surface placeholder:text-outline focus:border-champagne-gold focus:ring-1 focus:ring-champagne-gold focus:outline-none">
+            </div>
+
+            <!-- Email & Mobile Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="email" class="font-label text-label-lg text-on-surface">
+                  Email Address <span class="text-error">*</span>
+                </label>
+                <input id="email" name="email" type="email" required placeholder="ananya@example.in" class="w-full rounded bg-surface border border-soft-border px-gutter-md py-3 font-body text-body-md text-on-surface placeholder:text-outline focus:border-champagne-gold focus:ring-1 focus:ring-champagne-gold focus:outline-none">
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="mobile" class="font-label text-label-lg text-on-surface">
+                  Mobile Number <span class="text-error">*</span>
+                </label>
+                <div class="flex">
+                  <span class="inline-flex items-center px-3 rounded-l bg-soft-cream border border-r-0 border-soft-border font-mono text-mono-md text-on-surface-variant">+91</span>
+                  <input id="mobile" name="mobile" type="tel" required placeholder="98450 12345" class="w-full rounded-r bg-surface border border-soft-border px-gutter-md py-3 font-mono text-mono-md text-on-surface placeholder:text-outline focus:border-champagne-gold focus:ring-1 focus:ring-champagne-gold focus:outline-none tabular-nums">
+                </div>
+              </div>
+            </div>
+
+            <!-- Password & Confirm Password -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="password" class="font-label text-label-lg text-on-surface">
+                  Password <span class="text-error">*</span>
+                </label>
+                <div class="relative">
+                  <input id="password" name="password" type="password" required minlength="8" placeholder="Minimum 8 characters" class="w-full rounded bg-surface border border-soft-border px-gutter-md py-3 pr-11 font-body text-body-md text-on-surface placeholder:text-outline focus:border-champagne-gold focus:ring-1 focus:ring-champagne-gold focus:outline-none">
+                  <button type="button" onclick="togglePassword(&#39;password&#39;, this)" aria-label="Show password" class="absolute right-3 top-1/2 -translate-y-1/2 text-outline hover:text-on-surface">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">visibility</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="confirmPassword" class="font-label text-label-lg text-on-surface">
+                  Confirm Password <span class="text-error">*</span>
+                </label>
+                <div class="relative">
+                  <input id="confirmPassword" name="confirmPassword" type="password" required minlength="8" placeholder="Re-enter password" class="w-full rounded bg-surface border border-soft-border px-gutter-md py-3 pr-11 font-body text-body-md text-on-surface placeholder:text-outline focus:border-champagne-gold focus:ring-1 focus:ring-champagne-gold focus:outline-none">
+                  <button type="button" onclick="togglePassword(&#39;confirmPassword&#39;, this)" aria-label="Show confirm password" class="absolute right-3 top-1/2 -translate-y-1/2 text-outline hover:text-on-surface">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">visibility</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Terms Acceptance -->
+            <div class="flex items-center gap-gutter-sm pt-gutter-xs">
+              <input id="terms" name="terms" type="checkbox" required class="mt-1 w-4 h-4 rounded border-soft-border text-primary focus:ring-champagne-gold">
+              <label for="terms" class="font-body text-body-md text-on-surface-variant">
+                I agree to the <a href="#terms" class="text-primary underline hover:text-on-surface">EveNexa Terms of Service</a> and <a href="#privacy" class="text-primary underline hover:text-on-surface">Privacy Policy</a>, and acknowledge that event venues are arranged separately by customers.
+              </label>
+            </div>
+
+            <!-- Register Button -->
+            <!-- COMPONENT: button-primary -->
+            <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full mt-gutter-xs inline-flex items-center justify-center gap-gutter-sm bg-champagne-gold text-charcoal hover:bg-primary hover:text-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary px-gutter-xl py-3 rounded transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Register Account</span>
+            </button>
+          </form>
+
+          <!-- Login Link -->
+          <div class="pt-gutter-md border-t border-soft-border text-center">
+            <p class="font-body text-body-md text-on-surface-variant">
+              Already have an EveNexa account?
+              <a href="#login" class="font-label text-label-lg text-primary hover:text-on-surface underline ml-1">
+                Sign in here
+              </a>
+            </p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script>
+    function togglePassword(inputId, btn) {
+      const input = document.getElementById(inputId);
+      const icon = btn.querySelector('.material-symbols-outlined');
+      if (!input || !icon) return;
+      const isPassword = input.type === 'password';
+      input.type = isPassword ? 'text' : 'password';
+      icon.textContent = isPassword ? 'visibility_off' : 'visibility';
+      btn.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+    }
+
+    const form = document.getElementById('registrationForm');
+    const banner = document.getElementById('formBanner');
+    const bannerText = document.getElementById('formBannerText');
+
+    if (form && banner && bannerText) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fullName = document.getElementById('fullName').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const mobile = document.getElementById('mobile').value.trim();
+        const password = document.getElementById('password').value;
+        const confirmPassword = document.getElementById('confirmPassword').value;
+        const terms = document.getElementById('terms').checked;
+
+        banner.classList.remove('hidden', 'bg-error-container', 'text-on-error-container', 'border-error', 'bg-success-container', 'text-on-success-container', 'border-success');
+
+        if (!fullName || !email || !mobile || !password) {
+          banner.classList.add('bg-error-container', 'text-on-error-container', 'border-error');
+          bannerText.textContent = 'Please complete all required registration fields.';
+          return;
+        }
+        if (password.length < 8) {
+          banner.classList.add('bg-error-container', 'text-on-error-container', 'border-error');
+          bannerText.textContent = 'Password must be at least 8 characters long.';
+          return;
+        }
+        if (password !== confirmPassword) {
+          banner.classList.add('bg-error-container', 'text-on-error-container', 'border-error');
+          bannerText.textContent = 'Passwords do not match. Please re-enter carefully.';
+          return;
+        }
+        if (!terms) {
+          banner.classList.add('bg-error-container', 'text-on-error-container', 'border-error');
+          bannerText.textContent = 'Please accept the Terms of Service and Privacy Policy to continue.';
+          return;
+        }
+
+        banner.classList.add('bg-success-container', 'text-on-success-container', 'border-success');
+        bannerText.textContent = 'Account created for ' + fullName + '. Redirecting to your Customer Dashboard...';
+      });
+    }
+  </script>
+
+
+</body></html>

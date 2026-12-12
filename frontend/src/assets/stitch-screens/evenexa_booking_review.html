@@ -1,0 +1,252 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking Review — EveNexa</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ivory': '#FAF8F2',
+        'soft-cream': '#F3EFE5',
+        'champagne-gold': '#C5A46D',
+        'charcoal': '#292723',
+        'warm-grey': '#77736B',
+        'soft-border': '#E9E2D5',
+        'primary': '#755A2A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#C5A46D',
+        'on-primary-container': '#292723',
+        'secondary': '#6B5C46',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F3EFE5',
+        'on-secondary-container': '#292723',
+        'surface': '#FAF8F2',
+        'on-surface': '#292723',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3EFE5',
+        'surface-container': '#EDE7DA',
+        'surface-container-high': '#E9E2D5',
+        'surface-variant': '#F3EFE5',
+        'on-surface-variant': '#5C5851',
+        'outline': '#77736B',
+        'outline-variant': '#E9E2D5',
+        'success': '#2E6B4E',
+        'on-success': '#FFFFFF',
+        'success-container': '#E6F2EC',
+        'on-success-container': '#1E4A35',
+        'warning': '#9A6715',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FBF1DF',
+        'on-warning-container': '#6B4509',
+        'error': '#A62B2B',
+        'on-error': '#FFFFFF',
+        'error-container': '#FBEAEA',
+        'on-error-container': '#7A1C1C',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md': ['42px', { lineHeight: '48px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md-mobile': ['30px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Lato:wght@400;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Task Flow Header -->
+  <header class="sticky top-0 z-40 bg-surface border-b border-soft-border">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin h-20 flex items-center justify-between gap-gutter-md">
+      <a href="../homepage/EveNexaHomepage.html" class="flex items-center gap-gutter-sm">
+        <span class="w-9 h-9 rounded-full bg-soft-cream border border-champagne-gold flex items-center justify-center text-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">flare</span>
+        </span>
+        <span class="font-display text-headline-md text-on-surface tracking-tight">EveNexa</span>
+      </a>
+
+      <span class="hidden md:inline-flex font-label text-label-md text-primary bg-soft-cream px-3 py-1 rounded-full border border-champagne-gold">
+        Step 6 of 6 · Final Review
+      </span>
+
+      <a href="../budget-summary/SharedBudgetSummary.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary">
+        Back to Budget
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1 py-section-sm">
+    <div class="max-w-5xl mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-xl">
+
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-primary uppercase tracking-wider">Step 6 · Booking Review</span>
+        <h1 class="font-display text-display-md-mobile md:text-display-md text-on-surface">
+          Review &amp; Submit Your Booking Request
+        </h1>
+        <p class="font-body text-body-lg text-on-surface-variant">
+          Submitting this form sends a booking request to our planning team. It is not an instant confirmation—our team will verify service availability and issue your official itemized quotation.
+        </p>
+      </div>
+
+      <!-- Review Sections -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+        <!-- Customer Information -->
+        <section class="bg-surface-container-lowest border border-soft-border rounded-xl p-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between pb-gutter-xs border-b border-soft-border">
+            <h2 class="font-headline text-headline-md text-on-surface">Customer Information</h2>
+            <a href="../customer-dashboard/CustomerDashboard.html" class="font-label text-label-md text-primary hover:underline">Edit</a>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant"><strong class="text-on-surface">Name:</strong> Ananya Krishnan</p>
+          <p class="font-body text-body-md text-on-surface-variant"><strong class="text-on-surface">Email:</strong> ananya@example.in</p>
+          <p class="font-body text-body-md text-on-surface-variant"><strong class="text-on-surface">Mobile:</strong> +91 98450 12345</p>
+        </section>
+
+        <!-- Event Information -->
+        <section class="bg-surface-container-lowest border border-soft-border rounded-xl p-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between pb-gutter-xs border-b border-soft-border">
+            <h2 class="font-headline text-headline-md text-on-surface">Event Details</h2>
+            <a href="../event-details/EventDetails.html" class="font-label text-label-md text-primary hover:underline">Edit</a>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant"><strong class="text-on-surface">Event:</strong> Krishnan–Menon Wedding Reception</p>
+          <p class="font-body text-body-md text-on-surface-variant"><strong class="text-on-surface">Date &amp; Time:</strong> 14 Nov 2026 · 6:00 PM – 11:00 PM</p>
+          <p class="font-body text-body-md text-on-surface-variant"><strong class="text-on-surface">Guests:</strong> 450 Guests</p>
+        </section>
+
+        <!-- Venue Information -->
+        <section class="md:col-span-2 bg-soft-cream border border-soft-border rounded-xl p-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between pb-gutter-xs border-b border-soft-border">
+            <h2 class="font-headline text-headline-md text-on-surface">Customer-Arranged Venue</h2>
+            <a href="../customer-venue/CustomerVenueDetails.html" class="font-label text-label-md text-primary hover:underline">Edit</a>
+          </div>
+          <p class="font-title text-title-md text-on-surface">Grand Ballroom, Taj Malabar Convention Centre (Hotel banquet hall)</p>
+          <p class="font-body text-body-md text-on-surface-variant">Willingdon Island, Kochi, Kerala — 682009 · Arranged by customer (EveNexa does not book venues)</p>
+        </section>
+
+        <!-- Selected Services & Estimated Budget -->
+        <section class="md:col-span-2 bg-surface-container-lowest border border-champagne-gold rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between pb-gutter-xs border-b border-soft-border">
+            <h2 class="font-headline text-headline-md text-on-surface">Selected Services &amp; Estimated Budget</h2>
+            <a href="../service-selection/ServiceSelection.html" class="font-label text-label-md text-primary hover:underline">Edit Services</a>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+            <div class="bg-surface border border-soft-border rounded p-gutter-md">
+              <p class="font-title text-title-md text-on-surface">Food &amp; Catering</p>
+              <p class="font-mono text-mono-md text-primary mt-1 tabular-nums">₹2,47,500</p>
+            </div>
+            <div class="bg-surface border border-soft-border rounded p-gutter-md">
+              <p class="font-title text-title-md text-on-surface">Decoration</p>
+              <p class="font-mono text-mono-md text-primary mt-1 tabular-nums">₹1,18,500</p>
+            </div>
+            <div class="bg-surface border border-soft-border rounded p-gutter-md">
+              <p class="font-title text-title-md text-on-surface">Lighting</p>
+              <p class="font-mono text-mono-md text-primary mt-1 tabular-nums">₹45,000</p>
+            </div>
+          </div>
+          <div class="bg-soft-cream rounded-lg p-gutter-md flex items-center justify-between">
+            <span class="font-label text-label-lg text-on-surface">Estimated Total (Incl. GST 18%)</span>
+            <span class="font-display text-headline-lg text-on-surface tabular-nums">₹4,85,000</span>
+          </div>
+        </section>
+      </div>
+
+      <!-- Terms & Submit Request -->
+      <div id="reviewError" class="hidden rounded p-gutter-md bg-error-container text-on-error-container border border-error" role="alert">
+        <p class="font-body text-body-md">Please accept the booking request terms before submitting.</p>
+      </div>
+
+      <div class="bg-surface-container-lowest border border-soft-border rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+        <label for="reviewTerms" class="flex items-center gap-gutter-sm cursor-pointer">
+          <input id="reviewTerms" type="checkbox" class="w-4 h-4 rounded border-soft-border text-primary focus:ring-champagne-gold">
+          <span class="font-body text-body-md text-on-surface-variant">
+            I understand that this is a booking request subject to admin review and official quotation approval, and that my event venue is arranged separately by me.
+          </span>
+        </label>
+
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-sm border-t border-soft-border">
+          <a href="../budget-summary/SharedBudgetSummary.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-xs bg-surface-container-lowest text-on-surface border border-soft-border hover:border-champagne-gold px-gutter-lg py-3 rounded transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Back</span>
+          </a>
+
+          <button type="button" onclick="submitRequest()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs bg-champagne-gold text-charcoal hover:bg-primary hover:text-on-primary px-gutter-xl py-3 rounded transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Submit Booking Request</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    function submitRequest() {
+      if (!document.getElementById('reviewTerms').checked) {
+        document.getElementById('reviewError').classList.remove('hidden');
+        return;
+      }
+      window.location.href = '../booking-confirmation/BookingRequestConfirmation.html';
+    }
+  </script>
+
+
+</body></html>

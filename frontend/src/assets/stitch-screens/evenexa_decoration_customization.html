@@ -1,0 +1,338 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Decoration Customization — EveNexa</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ivory': '#FAF8F2',
+        'soft-cream': '#F3EFE5',
+        'champagne-gold': '#C5A46D',
+        'charcoal': '#292723',
+        'warm-grey': '#77736B',
+        'soft-border': '#E9E2D5',
+        'primary': '#755A2A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#C5A46D',
+        'on-primary-container': '#292723',
+        'secondary': '#6B5C46',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F3EFE5',
+        'on-secondary-container': '#292723',
+        'surface': '#FAF8F2',
+        'on-surface': '#292723',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3EFE5',
+        'surface-container': '#EDE7DA',
+        'surface-container-high': '#E9E2D5',
+        'surface-variant': '#F3EFE5',
+        'on-surface-variant': '#5C5851',
+        'outline': '#77736B',
+        'outline-variant': '#E9E2D5',
+        'success': '#2E6B4E',
+        'on-success': '#FFFFFF',
+        'success-container': '#E6F2EC',
+        'on-success-container': '#1E4A35',
+        'warning': '#9A6715',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FBF1DF',
+        'on-warning-container': '#6B4509',
+        'error': '#A62B2B',
+        'on-error': '#FFFFFF',
+        'error-container': '#FBEAEA',
+        'on-error-container': '#7A1C1C',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md': ['42px', { lineHeight: '48px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md-mobile': ['30px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Lato:wght@400;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Task Flow Header -->
+  <header class="sticky top-0 z-40 bg-surface border-b border-soft-border">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin h-20 flex items-center justify-between gap-gutter-md">
+      <a href="../homepage/EveNexaHomepage.html" class="flex items-center gap-gutter-sm">
+        <span class="w-9 h-9 rounded-full bg-soft-cream border border-champagne-gold flex items-center justify-center text-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">flare</span>
+        </span>
+        <span class="font-display text-headline-md text-on-surface tracking-tight">EveNexa</span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-gutter-sm">
+        <span class="font-label text-label-md text-primary bg-soft-cream px-3 py-1 rounded-full border border-champagne-gold">
+          Manual Planning · Step 5 of 6
+        </span>
+      </div>
+
+      <div class="flex items-center gap-gutter-md">
+        <a href="../customer-dashboard/CustomerDashboard.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary">
+          Save &amp; Exit
+        </a>
+      </div>
+    </div>
+
+    <div class="bg-soft-cream border-t border-soft-border">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-2.5 flex items-center justify-between gap-gutter-sm overflow-x-auto">
+        <a href="../event-category/EventCategory.html" class="font-label text-label-md text-on-surface-variant whitespace-nowrap">1. Category</a>
+        <span class="text-outline">/</span>
+        <a href="../event-details/EventDetails.html" class="font-label text-label-md text-on-surface-variant whitespace-nowrap">2. Details</a>
+        <span class="text-outline">/</span>
+        <a href="../customer-venue/CustomerVenueDetails.html" class="font-label text-label-md text-on-surface-variant whitespace-nowrap">3. Your Venue</a>
+        <span class="text-outline">/</span>
+        <a href="../service-selection/ServiceSelection.html" class="font-label text-label-md text-on-surface-variant whitespace-nowrap">4. Services</a>
+        <span class="text-outline">/</span>
+        <span class="font-label text-label-md text-primary whitespace-nowrap">5. Customize Decoration</span>
+        <span class="text-outline">/</span>
+        <span class="font-label text-label-md text-on-surface-variant whitespace-nowrap">6. Review</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 py-section-sm">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-xl">
+
+      <div class="flex flex-col gap-gutter-xs max-w-2xl">
+        <span class="font-label text-label-md text-primary uppercase tracking-wider">Service 02 · Decoration</span>
+        <h1 class="font-display text-display-md-mobile md:text-display-md text-on-surface">
+          Style Your Stage, Florals &amp; Venue Entrances
+        </h1>
+        <p class="font-body text-body-lg text-on-surface-variant">
+          Choose an overarching theme and select individual decoration elements tailored to your arranged venue.
+        </p>
+      </div>
+
+      <!-- Theme Selection -->
+      <section class="flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-md text-on-surface">1. Theme Selection</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+          <button type="button" onclick="selectTheme(this, &#39;Ivory &amp; Jasmine Heritage&#39;)" class="theme-btn text-left bg-soft-cream border border-champagne-gold rounded-xl p-gutter-md flex flex-col gap-gutter-xs cursor-pointer">
+            <span class="font-title text-title-md text-on-surface">Ivory &amp; Jasmine Heritage</span>
+            <span class="font-body text-body-md text-on-surface-variant">Hand-knotted mogra garlands, ivory silk drapes, and brass urlis.</span>
+          </button>
+          <button type="button" onclick="selectTheme(this, &#39;Royal Marigold &amp; Brass&#39;)" class="theme-btn text-left bg-surface-container-lowest border border-soft-border hover:border-champagne-gold rounded-xl p-gutter-md flex flex-col gap-gutter-xs cursor-pointer">
+            <span class="font-title text-title-md text-on-surface">Royal Marigold &amp; Brass</span>
+            <span class="font-body text-body-md text-on-surface-variant">Vibrant saffron-gold marigolds paired with temple brass bells.</span>
+          </button>
+          <button type="button" onclick="selectTheme(this, &#39;Modern Champagne Pastel&#39;)" class="theme-btn text-left bg-surface-container-lowest border border-soft-border hover:border-champagne-gold rounded-xl p-gutter-md flex flex-col gap-gutter-xs cursor-pointer">
+            <span class="font-title text-title-md text-on-surface">Modern Champagne Pastel</span>
+            <span class="font-body text-body-md text-on-surface-variant">Garden roses, eucalyptus, and minimalist acrylic pedestals.</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Decoration Elements + Summary -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+
+          <article class="decor-card bg-surface-container-lowest border border-champagne-gold rounded-xl overflow-hidden shadow-sm flex flex-col justify-between">
+            <div>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA63c-Zv5LaFIQTSa0TblURmq46IqWqOXBkuip1ozZqJYD5Y443rmn4mleyvang0C4q0dahzK9P_kRhOuzXQBjlQw1CfqKQA7RPzR4tC69XFiMqkvh724DqCCIzD9FJDPzcCvfeUzdOTysMW_4Ow3F7eS9j08XTeL4Hcl8SSYJ07gXknRZFebRgt7zFIAn6OFtxKGsURGVCzUPBVChc8BCBYX3a8EHMPUA5UodLb8E4e2SAGNod6CyYfHjNEd0" alt="Stage decoration with ivory drapery and roses" class="w-full h-44 object-cover">
+              <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-md text-primary uppercase">Stage Decoration</span>
+                  <span class="font-mono text-mono-md text-primary tabular-nums">₹65,000</span>
+                </div>
+                <h3 class="font-title text-title-lg text-on-surface">Grand Arch &amp; Mandap Backdrop</h3>
+                <p class="font-body text-body-md text-on-surface-variant">24-ft custom backdrop with layered ivory linen, floral pillars, and couple seating.</p>
+              </div>
+            </div>
+            <div class="p-gutter-md pt-0">
+              <button type="button" onclick="toggleDecor(this, 65000, &#39;Grand Arch &amp; Mandap Backdrop&#39;)" class="w-full py-2.5 rounded bg-champagne-gold text-charcoal font-label text-label-lg cursor-pointer">Selected</button>
+            </div>
+          </article>
+
+          <article class="decor-card bg-surface-container-lowest border border-soft-border rounded-xl overflow-hidden shadow-sm flex flex-col justify-between">
+            <div>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCIoEIuR1dO1oTXBPNCy3jI21cFnJJnDhONBYMO9Mk9C-8BfRqF7fJIdEd3r6EoRvJM-j-PoGstbEU4fr6oZNLiHKk19wfwrmOpYvYP0jGmsb32QM9z17yM0p4mTlwAlH3Nhew5KeVJsfcurdlrIpUaXsrO_DNadQPLquzM1K-Ifu5_rXJfs0tO3DIOgJNt1EaLQpmhvgi57sMDvjDm3B_8qA_N0RTyvvSs14XOgrfs0znGsWrmnxJDhtF-gx--" alt="Fresh floral decoration" class="w-full h-44 object-cover">
+              <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-md text-primary uppercase">Flower Decoration</span>
+                  <span class="font-mono text-mono-md text-primary tabular-nums">₹38,000</span>
+                </div>
+                <h3 class="font-title text-title-lg text-on-surface">Fresh Jasmine &amp; Rose Florals</h3>
+                <p class="font-body text-body-md text-on-surface-variant">Freshly sourced floral garlands, aisle runners, and brass urli arrangements.</p>
+              </div>
+            </div>
+            <div class="p-gutter-md pt-0">
+              <button type="button" onclick="toggleDecor(this, 38000, &#39;Fresh Jasmine &amp; Rose Florals&#39;)" class="w-full py-2.5 rounded bg-surface border border-soft-border hover:border-champagne-gold text-on-surface font-label text-label-lg cursor-pointer">Select Option</button>
+            </div>
+          </article>
+
+          <article class="decor-card bg-surface-container-lowest border border-soft-border rounded-xl overflow-hidden shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-md text-primary uppercase">Entrance Decoration</span>
+                  <span class="font-mono text-mono-md text-primary tabular-nums">₹22,000</span>
+                </div>
+                <h3 class="font-title text-title-lg text-on-surface">Welcome Arch &amp; Brass Lamps</h3>
+                <p class="font-body text-body-md text-on-surface-variant">Custom monogram welcome board framed by floral pillars and traditional nilavilakku.</p>
+              </div>
+            </div>
+            <div class="p-gutter-md pt-0">
+              <button type="button" onclick="toggleDecor(this, 22000, &#39;Welcome Arch &amp; Brass Lamps&#39;)" class="w-full py-2.5 rounded bg-surface border border-soft-border hover:border-champagne-gold text-on-surface font-label text-label-lg cursor-pointer">Select Option</button>
+            </div>
+          </article>
+
+          <article class="decor-card bg-surface-container-lowest border border-soft-border rounded-xl overflow-hidden shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-md text-primary uppercase">Table Decoration</span>
+                  <span class="font-mono text-mono-md text-primary tabular-nums">₹18,000</span>
+                </div>
+                <h3 class="font-title text-title-lg text-on-surface">Guest Table Centerpieces</h3>
+                <p class="font-body text-body-md text-on-surface-variant">20 dining table floral bowls with tea-light votives and linen runners.</p>
+              </div>
+            </div>
+            <div class="p-gutter-md pt-0">
+              <button type="button" onclick="toggleDecor(this, 18000, &#39;Guest Table Centerpieces&#39;)" class="w-full py-2.5 rounded bg-surface border border-soft-border hover:border-champagne-gold text-on-surface font-label text-label-lg cursor-pointer">Select Option</button>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Sticky Summary -->
+        <aside class="lg:col-span-4 bg-surface-container-lowest border border-champagne-gold rounded-xl p-gutter-lg shadow-sm flex flex-col gap-gutter-md lg:sticky lg:top-36">
+          <h2 class="font-headline text-headline-md text-on-surface pb-gutter-sm border-b border-soft-border">Decoration Summary</h2>
+          <p class="font-body text-body-md text-on-surface-variant">
+            Theme: <span id="activeThemeLabel" class="font-title text-title-md text-on-surface">Ivory &amp; Jasmine Heritage</span>
+          </p>
+          <ul id="decorList" class="flex flex-col divide-y divide-soft-border">
+            <li class="py-2.5 flex items-center justify-between gap-gutter-sm">
+              <span class="font-body text-body-md text-on-surface">Grand Arch &amp; Mandap Backdrop</span>
+              <span class="font-mono text-mono-md text-on-surface tabular-nums">₹65,000</span>
+            </li>
+          </ul>
+          <div class="bg-soft-cream rounded-lg p-gutter-md flex items-center justify-between">
+            <span class="font-label text-label-lg text-on-surface">Decoration Subtotal</span>
+            <span id="decorSubtotal" class="font-display text-headline-lg text-on-surface tabular-nums">₹65,000</span>
+          </div>
+          <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-soft-border">
+            <a href="../lighting-customization/LightingCustomization.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-xs bg-champagne-gold text-charcoal hover:bg-primary hover:text-on-primary px-gutter-lg py-3 rounded transition-colors duration-state-change ease-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Continue to Lighting</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+            <a href="../food-catering/FoodCateringCustomization.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-gutter-xs bg-surface-container-lowest text-on-surface border border-soft-border hover:border-champagne-gold px-gutter-lg py-3 rounded transition-colors duration-state-change ease-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Back to Food &amp; Catering</span>
+            </a>
+          </div>
+        </aside>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    const decorMap = new Map([['Grand Arch & Mandap Backdrop', 65000]]);
+
+    function selectTheme(btn, theme) {
+      document.querySelectorAll('.theme-btn').forEach((b) => {
+        b.classList.remove('bg-soft-cream', 'border-champagne-gold');
+        b.classList.add('bg-surface-container-lowest', 'border-soft-border');
+      });
+      btn.classList.add('bg-soft-cream', 'border-champagne-gold');
+      btn.classList.remove('bg-surface-container-lowest', 'border-soft-border');
+      document.getElementById('activeThemeLabel').textContent = theme;
+    }
+
+    function toggleDecor(btn, price, name) {
+      const card = btn.closest('.decor-card');
+      if (decorMap.has(name)) {
+        decorMap.delete(name);
+        card.classList.remove('border-champagne-gold');
+        card.classList.add('border-soft-border');
+        btn.classList.remove('bg-champagne-gold', 'text-charcoal');
+        btn.classList.add('bg-surface', 'border', 'border-soft-border', 'text-on-surface');
+        btn.textContent = 'Select Option';
+      } else {
+        decorMap.set(name, price);
+        card.classList.remove('border-soft-border');
+        card.classList.add('border-champagne-gold');
+        btn.classList.add('bg-champagne-gold', 'text-charcoal');
+        btn.classList.remove('bg-surface', 'border', 'border-soft-border', 'text-on-surface');
+        btn.textContent = 'Selected';
+      }
+      const list = document.getElementById('decorList');
+      list.innerHTML = '';
+      let sum = 0;
+      decorMap.forEach((p, n) => {
+        sum += p;
+        const li = document.createElement('li');
+        li.className = 'py-2.5 flex items-center justify-between gap-gutter-sm';
+        li.innerHTML = '<span class="font-body text-body-md text-on-surface">' + n + '</span><span class="font-mono text-mono-md text-on-surface tabular-nums">₹' + p.toLocaleString('en-IN') + '</span>';
+        list.appendChild(li);
+      });
+      document.getElementById('decorSubtotal').textContent = '₹' + sum.toLocaleString('en-IN');
+    }
+  </script>
+
+
+</body></html>

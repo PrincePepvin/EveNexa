@@ -1,0 +1,268 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment — EveNexa</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ivory': '#FAF8F2',
+        'soft-cream': '#F3EFE5',
+        'champagne-gold': '#C5A46D',
+        'charcoal': '#292723',
+        'warm-grey': '#77736B',
+        'soft-border': '#E9E2D5',
+        'primary': '#755A2A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#C5A46D',
+        'on-primary-container': '#292723',
+        'secondary': '#6B5C46',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F3EFE5',
+        'on-secondary-container': '#292723',
+        'surface': '#FAF8F2',
+        'on-surface': '#292723',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3EFE5',
+        'surface-container': '#EDE7DA',
+        'surface-container-high': '#E9E2D5',
+        'surface-variant': '#F3EFE5',
+        'on-surface-variant': '#5C5851',
+        'outline': '#77736B',
+        'outline-variant': '#E9E2D5',
+        'success': '#2E6B4E',
+        'on-success': '#FFFFFF',
+        'success-container': '#E6F2EC',
+        'on-success-container': '#1E4A35',
+        'warning': '#9A6715',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FBF1DF',
+        'on-warning-container': '#6B4509',
+        'error': '#A62B2B',
+        'on-error': '#FFFFFF',
+        'error-container': '#FBEAEA',
+        'on-error-container': '#7A1C1C',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md': ['42px', { lineHeight: '48px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md-mobile': ['30px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Lato:wght@400;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Task Flow Header -->
+  <header class="bg-surface border-b border-soft-border">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin h-20 flex items-center justify-between gap-gutter-md">
+      <a href="../homepage/EveNexaHomepage.html" class="flex items-center gap-gutter-sm">
+        <span class="w-9 h-9 rounded-full bg-soft-cream border border-champagne-gold flex items-center justify-center text-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">flare</span>
+        </span>
+        <span class="font-display text-headline-md text-on-surface tracking-tight">EveNexa</span>
+      </a>
+
+      <a href="../quotation-display/QuotationDisplay.html" class="font-label text-label-lg text-primary hover:text-on-surface inline-flex items-center gap-gutter-xs">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        <span>Back to Quotation</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1 py-section-sm">
+    <div class="max-w-6xl mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-xl">
+
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+        <div>
+          <span class="font-label text-label-md text-primary uppercase tracking-wider">Secure Checkout · Ref EVX-2026-0842</span>
+          <h1 class="font-display text-display-md-mobile md:text-display-md text-on-surface">
+            Complete Your 20% Advance Payment
+          </h1>
+        </div>
+        <!-- COMPONENT: badge-warning -->
+        <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="self-start inline-flex items-center px-3 py-1 rounded-full bg-warning-container text-on-warning-container">
+          <span class="font-label text-label-md" data-design-text-token="label-md">Payment Status: Pending</span>
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Left: Payment Methods -->
+        <section class="lg:col-span-7 bg-surface-container-lowest border border-soft-border rounded-xl p-gutter-lg md:p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+          <h2 class="font-headline text-headline-md text-on-surface">Select Payment Method</h2>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+            <button type="button" onclick="pickMethod(&#39;qr&#39;, this)" class="pay-method text-left p-gutter-md rounded-lg bg-soft-cream border border-champagne-gold flex items-center gap-gutter-sm cursor-pointer">
+              <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">qr_code_2</span>
+              <span class="font-title text-title-md text-on-surface">UPI QR Code</span>
+            </button>
+            <button type="button" onclick="pickMethod(&#39;upi&#39;, this)" class="pay-method text-left p-gutter-md rounded-lg bg-surface border border-soft-border hover:border-champagne-gold flex items-center gap-gutter-sm cursor-pointer">
+              <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">smartphone</span>
+              <span class="font-title text-title-md text-on-surface">UPI Payment Gateway</span>
+            </button>
+            <button type="button" onclick="pickMethod(&#39;card&#39;, this)" class="pay-method text-left p-gutter-md rounded-lg bg-surface border border-soft-border hover:border-champagne-gold flex items-center gap-gutter-sm cursor-pointer">
+              <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">credit_card</span>
+              <span class="font-title text-title-md text-on-surface">Debit / Credit Card</span>
+            </button>
+            <button type="button" onclick="pickMethod(&#39;netbanking&#39;, this)" class="pay-method text-left p-gutter-md rounded-lg bg-surface border border-soft-border hover:border-champagne-gold flex items-center gap-gutter-sm cursor-pointer">
+              <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">account_balance</span>
+              <span class="font-title text-title-md text-on-surface">Net Banking</span>
+            </button>
+          </div>
+
+          <!-- Method Panel: UPI QR -->
+          <div id="panel-qr" class="pay-panel bg-surface border border-soft-border rounded-lg p-gutter-lg flex flex-col items-center text-center gap-gutter-md">
+            <div class="w-40 h-40 rounded-lg bg-surface-container-lowest border border-champagne-gold flex items-center justify-center">
+              <span class="material-symbols-outlined text-display-lg text-on-surface" aria-hidden="true">qr_code_2</span>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant">
+              Scan with Google Pay, PhonePe, Paytm, or BHIM to pay <strong class="font-mono text-on-surface">₹97,000</strong>.
+            </p>
+          </div>
+
+          <!-- Method Panel: UPI ID -->
+          <div id="panel-upi" class="pay-panel hidden bg-surface border border-soft-border rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+            <label for="upiId" class="font-label text-label-lg text-on-surface">Enter Your UPI ID</label>
+            <input id="upiId" type="text" placeholder="ananya@okaxis" class="w-full rounded bg-surface-container-lowest border border-soft-border px-gutter-md py-3 font-body text-body-md text-on-surface focus:border-champagne-gold focus:ring-1 focus:ring-champagne-gold focus:outline-none">
+          </div>
+
+          <!-- Method Panel: Card -->
+          <div id="panel-card" class="pay-panel hidden bg-surface border border-soft-border rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="cardNum" class="font-label text-label-lg text-on-surface">Card Number</label>
+              <input id="cardNum" type="text" placeholder="4532 •••• •••• 8814" class="w-full rounded bg-surface-container-lowest border border-soft-border px-gutter-md py-3 font-mono text-mono-md text-on-surface focus:border-champagne-gold focus:ring-1 focus:ring-champagne-gold focus:outline-none">
+            </div>
+            <div class="grid grid-cols-2 gap-gutter-md">
+              <input type="text" placeholder="MM / YY" aria-label="Expiry date" class="rounded bg-surface-container-lowest border border-soft-border px-gutter-md py-3 font-mono text-mono-md text-on-surface focus:border-champagne-gold focus:ring-1 focus:ring-champagne-gold focus:outline-none">
+              <input type="password" placeholder="CVV" aria-label="CVV" class="rounded bg-surface-container-lowest border border-soft-border px-gutter-md py-3 font-mono text-mono-md text-on-surface focus:border-champagne-gold focus:ring-1 focus:ring-champagne-gold focus:outline-none">
+            </div>
+          </div>
+
+          <!-- Method Panel: Net Banking -->
+          <div id="panel-netbanking" class="pay-panel hidden bg-surface border border-soft-border rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+            <label for="bankSelect" class="font-label text-label-lg text-on-surface">Choose Your Bank</label>
+            <select id="bankSelect" class="w-full rounded bg-surface-container-lowest border border-soft-border px-gutter-md py-3 font-body text-body-md text-on-surface focus:border-champagne-gold focus:ring-1 focus:ring-champagne-gold focus:outline-none">
+              <option>HDFC Bank</option>
+              <option>ICICI Bank</option>
+              <option>State Bank of India</option>
+              <option>Axis Bank</option>
+              <option>Federal Bank</option>
+            </select>
+          </div>
+
+          <a href="../payment-receipt/PaymentReceipt.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-xs bg-champagne-gold text-charcoal hover:bg-primary hover:text-on-primary px-gutter-xl py-3 rounded transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Pay ₹97,000 Advance Now</span>
+          </a>
+        </section>
+
+        <!-- Right: Payment Breakdown -->
+        <aside class="lg:col-span-5 bg-surface-container-lowest border border-champagne-gold rounded-xl p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-on-surface pb-gutter-sm border-b border-soft-border">Payment Summary</h2>
+
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-md text-on-surface-variant">Approved Quotation (QT-2026-0418)</span>
+            <span class="font-mono text-mono-md text-on-surface tabular-nums">₹4,85,000</span>
+          </div>
+
+          <div class="bg-soft-cream rounded-lg p-gutter-md flex items-center justify-between">
+            <div>
+              <span class="font-title text-title-md text-on-surface block">20% Advance Payable Today</span>
+              <span class="font-body text-body-md text-on-surface-variant">Confirms your selected services</span>
+            </div>
+            <span class="font-display text-headline-lg text-on-surface tabular-nums">₹97,000</span>
+          </div>
+
+          <div class="flex items-center justify-between pt-gutter-sm border-t border-soft-border">
+            <span class="font-body text-body-md text-on-surface-variant">80% Remaining Balance</span>
+            <span class="font-mono text-mono-md text-on-surface tabular-nums">₹3,88,000</span>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant">
+            Remaining 80% balance is due 7 days prior to your event date (14 Nov 2026).
+          </p>
+        </aside>
+
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    function pickMethod(key, btn) {
+      document.querySelectorAll('.pay-method').forEach((b) => {
+        b.classList.remove('bg-soft-cream', 'border-champagne-gold');
+        b.classList.add('bg-surface', 'border-soft-border');
+      });
+      btn.classList.add('bg-soft-cream', 'border-champagne-gold');
+      btn.classList.remove('bg-surface', 'border-soft-border');
+
+      document.querySelectorAll('.pay-panel').forEach((p) => p.classList.add('hidden'));
+      document.getElementById('panel-' + key).classList.remove('hidden');
+    }
+  </script>
+
+
+</body></html>

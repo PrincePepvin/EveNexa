@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-labelledby="title">
+  <title id="title">Floral wedding stage decoration</title>
+  <defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#f4eee4"/><stop offset="1" stop-color="#dbc9ab"/></linearGradient></defs>
+  <rect width="960" height="600" fill="url(#bg)"/><path d="M180 492V187q0-110 300-110t300 110v305" fill="none" stroke="#a9814d" stroke-width="20"/>
+  <path d="M199 190q15-82 105-105m452 0q88 25 105 105" fill="none" stroke="#f8f3e8" stroke-width="48"/>
+  <g fill="#bb6651"><circle cx="226" cy="176" r="34"/><circle cx="277" cy="117" r="31"/><circle cx="341" cy="99" r="28"/><circle cx="733" cy="117" r="31"/><circle cx="792" cy="176" r="34"/></g>
+  <g fill="#6c805f"><ellipse cx="251" cy="130" rx="18" ry="44" transform="rotate(-35 251 130)"/><ellipse cx="691" cy="128" rx="18" ry="44" transform="rotate(35 691 128)"/><ellipse cx="206" cy="223" rx="18" ry="42" transform="rotate(-25 206 223)"/><ellipse cx="754" cy="226" rx="18" ry="42" transform="rotate(25 754 226)"/></g>
+  <path d="M250 442h460v50H250z" fill="#f8f3e8" stroke="#a9814d" stroke-width="7"/><path d="M330 442q150-170 300 0" fill="#fffaf0" stroke="#c5a46d" stroke-width="5"/>
+  <g fill="#d7b45f"><circle cx="450" cy="394" r="18"/><circle cx="510" cy="390" r="16"/><circle cx="480" cy="360" r="20"/></g>
+</svg>

@@ -1,0 +1,6 @@
+import StitchScreen from '../../components/common/StitchScreen.jsx';
+
+export default function Page_evenexa_booking_review(props) {
+  return <StitchScreen {...props} />;
+}
+

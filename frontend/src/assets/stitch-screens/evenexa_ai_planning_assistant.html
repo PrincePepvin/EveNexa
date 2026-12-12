@@ -1,0 +1,339 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EveNexa AI Planning Assistant — EveNexa</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ivory': '#FAF8F2',
+        'soft-cream': '#F3EFE5',
+        'champagne-gold': '#C5A46D',
+        'charcoal': '#292723',
+        'warm-grey': '#77736B',
+        'soft-border': '#E9E2D5',
+        'primary': '#755A2A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#C5A46D',
+        'on-primary-container': '#292723',
+        'secondary': '#6B5C46',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F3EFE5',
+        'on-secondary-container': '#292723',
+        'surface': '#FAF8F2',
+        'on-surface': '#292723',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3EFE5',
+        'surface-container': '#EDE7DA',
+        'surface-container-high': '#E9E2D5',
+        'surface-variant': '#F3EFE5',
+        'on-surface-variant': '#5C5851',
+        'outline': '#77736B',
+        'outline-variant': '#E9E2D5',
+        'success': '#2E6B4E',
+        'on-success': '#FFFFFF',
+        'success-container': '#E6F2EC',
+        'on-success-container': '#1E4A35',
+        'warning': '#9A6715',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FBF1DF',
+        'on-warning-container': '#6B4509',
+        'error': '#A62B2B',
+        'on-error': '#FFFFFF',
+        'error-container': '#FBEAEA',
+        'on-error-container': '#7A1C1C',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md': ['42px', { lineHeight: '48px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md-mobile': ['30px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Lato:wght@400;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Task Flow Header -->
+  <header class="sticky top-0 z-40 bg-surface border-b border-soft-border">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin h-20 flex items-center justify-between gap-gutter-md">
+      <a href="../homepage/EveNexaHomepage.html" class="flex items-center gap-gutter-sm">
+        <span class="w-9 h-9 rounded-full bg-soft-cream border border-champagne-gold flex items-center justify-center text-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">flare</span>
+        </span>
+        <span class="font-display text-headline-md text-on-surface tracking-tight">EveNexa</span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-gutter-sm">
+        <span class="font-label text-label-md text-primary bg-soft-cream px-3 py-1 rounded-full border border-champagne-gold">
+          AI Assisted Planning (Optional)
+        </span>
+      </div>
+
+      <div class="flex items-center gap-gutter-md">
+        <a href="../service-selection/ServiceSelection.html" class="font-label text-label-lg text-primary hover:text-on-surface inline-flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+          <span>Switch to Manual Mode</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 py-gutter-lg">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+      <!-- Left: Conversational AI Workspace -->
+      <section class="lg:col-span-8 bg-surface-container-lowest border border-soft-border rounded-xl shadow-sm flex flex-col overflow-hidden">
+        <!-- Assistant Header -->
+        <div class="px-gutter-lg py-gutter-md bg-soft-cream border-b border-soft-border flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-10 h-10 rounded-full bg-champagne-gold text-charcoal flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">auto_awesome</span>
+            </span>
+            <div>
+              <h1 class="font-headline text-headline-md text-on-surface">EveNexa AI Event Planner</h1>
+              <p class="font-body text-body-md text-on-surface-variant">Suggests Food, Decoration, Lighting &amp; Sound from configured pricing · All suggestions editable</p>
+            </div>
+          </div>
+          <span class="font-label text-label-md text-on-surface-variant bg-surface px-3 py-1 rounded-full border border-soft-border">Session Saved</span>
+        </div>
+
+        <!-- Chat History -->
+        <div id="chatMessages" class="p-gutter-lg flex flex-col gap-gutter-md max-h-[520px] overflow-y-auto bg-surface">
+          <!-- Welcome Message -->
+          <div class="self-start bg-surface-container-lowest border border-soft-border rounded-xl px-gutter-md py-3 max-w-xl shadow-sm">
+            <p class="font-label text-label-md text-primary mb-1">EveNexa Planner</p>
+            <p class="font-body text-body-md text-on-surface">
+              Namaste! I can help you plan Food &amp; Catering, Decoration, Lighting, and Sound System for your celebration. Tell me your occasion and approximate guest count to begin.
+            </p>
+          </div>
+
+          <!-- Customer Bubble 1 -->
+          <div class="self-end bg-soft-cream border border-champagne-gold rounded-xl px-gutter-md py-3 max-w-md">
+            <p class="font-body text-body-md text-on-surface">I am planning a wedding for 500 guests.</p>
+          </div>
+
+          <!-- AI Bubble 2 -->
+          <div class="self-start bg-surface-container-lowest border border-soft-border rounded-xl px-gutter-md py-3 max-w-xl shadow-sm">
+            <p class="font-label text-label-md text-primary mb-1">EveNexa Planner</p>
+            <p class="font-body text-body-md text-on-surface">
+              Wonderful! Congratulations on the upcoming wedding. Have you already arranged your event venue? (EveNexa provides services at your chosen venue and does not book venues.)
+            </p>
+          </div>
+
+          <!-- Customer Bubble 3 -->
+          <div class="self-end bg-soft-cream border border-champagne-gold rounded-xl px-gutter-md py-3 max-w-md">
+            <p class="font-body text-body-md text-on-surface">Yes, we booked Taj Malabar Convention Centre in Kochi.</p>
+          </div>
+
+          <!-- AI Bubble 4 -->
+          <div class="self-start bg-surface-container-lowest border border-soft-border rounded-xl px-gutter-md py-3 max-w-xl shadow-sm">
+            <p class="font-label text-label-md text-primary mb-1">EveNexa Planner</p>
+            <p class="font-body text-body-md text-on-surface">
+              Great! Which of our four services would you like help with: Food &amp; Catering, Decoration, Lighting, or Sound System?
+            </p>
+          </div>
+
+          <!-- Customer Bubble 5 -->
+          <div class="self-end bg-soft-cream border border-champagne-gold rounded-xl px-gutter-md py-3 max-w-md">
+            <p class="font-body text-body-md text-on-surface">Food and decoration, and warm lighting too.</p>
+          </div>
+
+          <!-- AI Bubble 6 -->
+          <div class="self-start bg-surface-container-lowest border border-soft-border rounded-xl px-gutter-md py-3 max-w-xl shadow-sm">
+            <p class="font-label text-label-md text-primary mb-1">EveNexa Planner</p>
+            <p class="font-body text-body-md text-on-surface">
+              Perfect. For Food &amp; Catering, would you prefer a vegetarian menu or a mixed menu? For Decoration, would you like a traditional ivory-jasmine mandap or a modern floral theme? Based on configured rates for 500 guests, I have added an initial estimate on the right—you can edit or remove any item anytime.
+            </p>
+          </div>
+
+          <!-- Typing Indicator (hidden by default) -->
+          <div id="typingIndicator" class="hidden self-start bg-surface-container-lowest border border-soft-border rounded-xl px-gutter-md py-2.5">
+            <span class="font-body text-body-md text-on-surface-variant">EveNexa Planner is preparing suggestions...</span>
+          </div>
+        </div>
+
+        <!-- Suggested Quick Replies -->
+        <div class="px-gutter-lg py-gutter-sm bg-soft-cream border-t border-soft-border flex flex-wrap items-center gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface-variant mr-1">Quick replies:</span>
+          <button type="button" onclick="sendQuickReply(&#39;Pure vegetarian sadya with starters&#39;)" class="px-3 py-1.5 rounded-full bg-surface-container-lowest border border-soft-border hover:border-champagne-gold font-label text-label-md text-on-surface cursor-pointer">
+            Pure vegetarian sadya
+          </button>
+          <button type="button" onclick="sendQuickReply(&#39;Traditional ivory and jasmine mandap&#39;)" class="px-3 py-1.5 rounded-full bg-surface-container-lowest border border-soft-border hover:border-champagne-gold font-label text-label-md text-on-surface cursor-pointer">
+            Traditional ivory mandap
+          </button>
+          <button type="button" onclick="sendQuickReply(&#39;Keep total budget around ₹5,00,000&#39;)" class="px-3 py-1.5 rounded-full bg-surface-container-lowest border border-soft-border hover:border-champagne-gold font-label text-label-md text-on-surface cursor-pointer">
+            Target budget ₹5,00,000
+          </button>
+        </div>
+
+        <!-- Message Input -->
+        <form id="chatForm" class="p-gutter-md bg-surface-container-lowest border-t border-soft-border flex items-center gap-gutter-sm">
+          <label for="chatInput" class="sr-only">Message EveNexa AI Planner</label>
+          <input id="chatInput" type="text" placeholder="Describe your menu preference, theme, or target budget..." class="flex-1 rounded bg-surface border border-soft-border px-gutter-md py-3 font-body text-body-md text-on-surface placeholder:text-outline focus:border-champagne-gold focus:ring-1 focus:ring-champagne-gold focus:outline-none">
+          <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs bg-champagne-gold text-charcoal hover:bg-primary hover:text-on-primary px-gutter-lg py-3 rounded transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Send</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- Right: Live Event, Services & Estimated Budget Panels -->
+      <aside class="lg:col-span-4 flex flex-col gap-gutter-md">
+
+        <!-- Event Summary Panel -->
+        <div class="bg-surface-container-lowest border border-soft-border rounded-xl p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+          <h2 class="font-headline text-headline-md text-on-surface">Event Summary</h2>
+          <div class="flex flex-col gap-1 font-body text-body-md text-on-surface-variant">
+            <p><strong class="text-on-surface">Occasion:</strong> Wedding (500 Guests)</p>
+            <p><strong class="text-on-surface">Your Venue:</strong> Taj Malabar Convention Centre, Kochi</p>
+          </div>
+        </div>
+
+        <!-- Selected Services Panel -->
+        <div class="bg-surface-container-lowest border border-soft-border rounded-xl p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-headline-md text-on-surface">Selected Services</h2>
+            <span class="font-mono text-mono-md text-primary">3 Active</span>
+          </div>
+          <ul class="flex flex-col divide-y divide-soft-border font-body text-body-md">
+            <li class="py-2 flex items-center justify-between">
+              <span class="text-on-surface">Food &amp; Catering</span>
+              <span class="font-mono text-mono-md text-on-surface tabular-nums">₹2,92,500</span>
+            </li>
+            <li class="py-2 flex items-center justify-between">
+              <span class="text-on-surface">Decoration</span>
+              <span class="font-mono text-mono-md text-on-surface tabular-nums">₹1,35,000</span>
+            </li>
+            <li class="py-2 flex items-center justify-between">
+              <span class="text-on-surface">Lighting</span>
+              <span class="font-mono text-mono-md text-on-surface tabular-nums">₹45,000</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Estimated Budget Panel -->
+        <div class="bg-surface-container-lowest border border-champagne-gold rounded-xl p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-headline-md text-on-surface">Estimated Budget</h2>
+            <span class="font-label text-label-md text-primary">Configured Rates</span>
+          </div>
+          <div class="bg-soft-cream rounded-lg p-gutter-md flex items-center justify-between">
+            <span class="font-label text-label-lg text-on-surface">Estimated Total</span>
+            <span class="font-display text-headline-lg text-on-surface tabular-nums">₹4,72,500</span>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant">
+            Excludes venue rent. Final availability and pricing are confirmed in your official admin quotation.
+          </p>
+          <a href="../ai-summary/AIPlanningSummary.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-xs bg-champagne-gold text-charcoal hover:bg-primary hover:text-on-primary px-gutter-lg py-3 rounded transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Review AI Summary</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+      </aside>
+
+    </div>
+  </main>
+
+  <script>
+    const chatMessages = document.getElementById('chatMessages');
+    const typingIndicator = document.getElementById('typingIndicator');
+    const chatInput = document.getElementById('chatInput');
+
+    function appendMessage(text, isUser) {
+      const div = document.createElement('div');
+      if (isUser) {
+        div.className = 'self-end bg-soft-cream border border-champagne-gold rounded-xl px-gutter-md py-3 max-w-md';
+        div.innerHTML = '<p class="font-body text-body-md text-on-surface"></p>';
+        div.querySelector('p').textContent = text;
+      } else {
+        div.className = 'self-start bg-surface-container-lowest border border-soft-border rounded-xl px-gutter-md py-3 max-w-xl shadow-sm';
+        div.innerHTML = '<p class="font-label text-label-md text-primary mb-1">EveNexa Planner</p><p class="font-body text-body-md text-on-surface"></p>';
+        div.querySelectorAll('p')[1].textContent = text;
+      }
+      chatMessages.insertBefore(div, typingIndicator);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function sendQuickReply(text) {
+      appendMessage(text, true);
+      typingIndicator.classList.remove('hidden');
+      setTimeout(() => {
+        typingIndicator.classList.add('hidden');
+        appendMessage('Noted! I have updated your draft plan with "' + text + '" using our configured catalog prices. Click "Review AI Summary" whenever you are ready to inspect or edit every item.', false);
+      }, 600);
+    }
+
+    document.getElementById('chatForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = chatInput.value.trim();
+      if (!val) return;
+      chatInput.value = '';
+      sendQuickReply(val);
+    });
+  </script>
+
+
+</body></html>

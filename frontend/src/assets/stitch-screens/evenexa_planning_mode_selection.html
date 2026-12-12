@@ -1,0 +1,374 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How Would You Like to Plan Your Event? — EveNexa</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ivory': '#FAF8F2',
+        'soft-cream': '#F3EFE5',
+        'champagne-gold': '#C5A46D',
+        'charcoal': '#292723',
+        'warm-grey': '#77736B',
+        'soft-border': '#E9E2D5',
+        'primary': '#755A2A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#C5A46D',
+        'on-primary-container': '#292723',
+        'secondary': '#6B5C46',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F3EFE5',
+        'on-secondary-container': '#292723',
+        'surface': '#FAF8F2',
+        'on-surface': '#292723',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3EFE5',
+        'surface-container': '#EDE7DA',
+        'surface-container-high': '#E9E2D5',
+        'surface-variant': '#F3EFE5',
+        'on-surface-variant': '#5C5851',
+        'outline': '#77736B',
+        'outline-variant': '#E9E2D5',
+        'success': '#2E6B4E',
+        'on-success': '#FFFFFF',
+        'success-container': '#E6F2EC',
+        'on-success-container': '#1E4A35',
+        'warning': '#9A6715',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FBF1DF',
+        'on-warning-container': '#6B4509',
+        'error': '#A62B2B',
+        'on-error': '#FFFFFF',
+        'error-container': '#FBEAEA',
+        'on-error-container': '#7A1C1C',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md': ['42px', { lineHeight: '48px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md-mobile': ['30px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Lato:wght@400;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Shared Customer Header -->
+  <header class="sticky top-0 z-40 bg-surface border-b border-soft-border">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+      <a href="../homepage/EveNexaHomepage.html" class="flex items-center gap-gutter-sm group">
+        <span class="w-9 h-9 rounded-full bg-soft-cream border border-champagne-gold flex items-center justify-center text-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">flare</span>
+        </span>
+        <span class="font-display text-headline-md text-on-surface tracking-tight">EveNexa</span>
+      </a>
+
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-gutter-xl">
+        <a href="../homepage/EveNexaHomepage.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">Home</a>
+        <a href="../homepage/EveNexaHomepage.html#services" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">Services</a>
+        <a href="../homepage/EveNexaHomepage.html#how-it-works" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">How It Works</a>
+        <a href="#" class="font-label text-label-lg text-primary border-b-2 border-champagne-gold py-1">AI Planner</a>
+        <a href="../homepage/EveNexaHomepage.html#testimonials" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">Stories</a>
+      </nav>
+
+      <div class="hidden md:flex items-center gap-gutter-md">
+        <a href="#login" class="font-label text-label-lg text-on-surface hover:text-primary px-gutter-md py-2 transition-colors duration-state-change ease-state-change">
+          Customer Login
+        </a>
+        <!-- COMPONENT: button-primary -->
+        <a href="#choose-mode" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm bg-champagne-gold text-charcoal hover:bg-primary hover:text-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary px-gutter-lg py-3 rounded transition-colors duration-state-change ease-state-change">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Plan Your Event</span>
+        </a>
+      </div>
+
+      <button type="button" id="mobileMenuToggle" aria-label="Open navigation menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container-lowest border border-soft-border text-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+      </button>
+    </div>
+
+    <!-- Mobile Menu Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-surface border-t border-soft-border px-gutter-md py-gutter-lg">
+      <div class="flex flex-col gap-gutter-md">
+        <a href="../homepage/EveNexaHomepage.html" class="font-label text-label-lg text-on-surface-variant">Home</a>
+        <a href="../homepage/EveNexaHomepage.html#services" class="font-label text-label-lg text-on-surface-variant">Services</a>
+        <a href="../homepage/EveNexaHomepage.html#how-it-works" class="font-label text-label-lg text-on-surface-variant">How It Works</a>
+        <a href="#" class="font-label text-label-lg text-primary">AI Planner</a>
+        <a href="../homepage/EveNexaHomepage.html#testimonials" class="font-label text-label-lg text-on-surface-variant">Stories</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="choose-mode" class="flex-1 py-section-sm md:py-section-lg">
+    <div class="max-w-6xl mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-xl">
+
+      <!-- Page Heading & Optional AI Assurance -->
+      <div class="text-center max-w-3xl mx-auto flex flex-col items-center gap-gutter-md">
+        <a href="../homepage/EveNexaHomepage.html" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary hover:text-on-surface transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span>Back to Homepage</span>
+        </a>
+
+        <!-- COMPONENT: typography-display -->
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-on-surface text-balance">
+          How Would You Like to Plan Your Event?
+        </h1>
+
+        <p class="font-body text-body-lg text-on-surface-variant text-pretty">
+          Choose the planning experience that feels most comfortable. AI assistance is completely optional—you can complete your entire event booking manually without using AI, or switch between modes anytime.
+        </p>
+      </div>
+
+      <!-- Two Equally Clear Planning Choices -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-xl items-stretch">
+
+        <!-- A. Manual Planning -->
+        <!-- COMPONENT: card-action -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-soft-border rounded-xl p-gutter-xl shadow-sm flex flex-col justify-between gap-gutter-lg h-full">
+          <div class="flex flex-col gap-gutter-lg">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <div class="w-14 h-14 rounded-lg bg-soft-cream border border-soft-border flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">edit_note</span>
+              </div>
+              <!-- COMPONENT: badge-status -->
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-soft-cream border border-soft-border text-primary">
+                <span class="font-label text-label-md" data-design-text-token="label-md">No AI Required</span>
+              </span>
+            </div>
+
+            <header class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+                Manual Planning
+              </h2>
+              <p class="font-title text-title-md text-primary" data-design-text-token="title-md">
+                Plan every detail yourself.
+              </p>
+            </header>
+
+            <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+              Select event details, services, menus and budget manually through our structured step-by-step planner.
+            </p>
+
+            <ul class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-soft-border">
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-primary mt-0.5" aria-hidden="true">check_circle</span>
+                <span class="font-body text-body-md text-on-surface">Choose your event category, date, guest count, and your own arranged venue</span>
+              </li>
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-primary mt-0.5" aria-hidden="true">check_circle</span>
+                <span class="font-body text-body-md text-on-surface">Select only the services you need: Food &amp; Catering, Decoration, Lighting, or Sound System</span>
+              </li>
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-primary mt-0.5" aria-hidden="true">check_circle</span>
+                <span class="font-body text-body-md text-on-surface">See live per-guest and package subtotals as you customize each item</span>
+              </li>
+            </ul>
+          </div>
+
+          <footer class="pt-gutter-md border-t border-soft-border">
+            <button type="button" onclick="selectMode(&#39;manual&#39;)" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-champagne-gold text-charcoal hover:bg-primary hover:text-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary px-gutter-xl py-3 rounded transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Start Manual Planning</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- B. AI Assisted Planning -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-champagne-gold rounded-xl p-gutter-xl shadow-sm flex flex-col justify-between gap-gutter-lg h-full">
+          <div class="flex flex-col gap-gutter-lg">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <div class="w-14 h-14 rounded-lg bg-champagne-gold text-charcoal flex items-center justify-center">
+                <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">auto_awesome</span>
+              </div>
+              <!-- COMPONENT: badge-status -->
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-soft-cream border border-champagne-gold text-primary">
+                <span class="font-label text-label-md" data-design-text-token="label-md">Optional Concierge</span>
+              </span>
+            </div>
+
+            <header class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+                AI Assisted Planning
+              </h2>
+              <p class="font-title text-title-md text-primary" data-design-text-token="title-md">
+                Get personalized guidance from EveNexa AI.
+              </p>
+            </header>
+
+            <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+              Chat with the AI assistant and receive event suggestions tailored to your celebration, guest count, and budget.
+            </p>
+
+            <ul class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-soft-border">
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-primary mt-0.5" aria-hidden="true">check_circle</span>
+                <span class="font-body text-body-md text-on-surface">Conversational guidance for menus, decoration themes, lighting, and sound setups</span>
+              </li>
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-primary mt-0.5" aria-hidden="true">check_circle</span>
+                <span class="font-body text-body-md text-on-surface">Budget estimates calculated strictly from official EveNexa service pricing</span>
+              </li>
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-primary mt-0.5" aria-hidden="true">check_circle</span>
+                <span class="font-body text-body-md text-on-surface">Every AI suggestion is fully editable and transfers directly to manual review</span>
+              </li>
+            </ul>
+          </div>
+
+          <footer class="pt-gutter-md border-t border-soft-border">
+            <button type="button" onclick="selectMode(&#39;ai&#39;)" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-champagne-gold text-charcoal hover:bg-primary hover:text-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary px-gutter-xl py-3.5 rounded transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">auto_awesome</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Start AI Planning</span>
+            </button>
+          </footer>
+        </article>
+
+      </div>
+
+      <!-- Shared System & Venue Reassurance Banner -->
+      <div class="bg-soft-cream border border-soft-border rounded-xl p-gutter-lg md:p-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+        <div class="flex items-start gap-gutter-md">
+          <span class="material-symbols-outlined text-headline-md text-primary mt-0.5" aria-hidden="true">sync_alt</span>
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 class="font-title text-title-lg text-on-surface">Connected Planning &amp; Customer-Arranged Venues</h3>
+            <p class="font-body text-body-md text-on-surface-variant max-w-3xl">
+              Both Manual and AI modes share the same budget summary and preserve your selections if you switch. Your venue is arranged directly by you—EveNexa quotations cover only the services you select and never include venue rent.
+            </p>
+          </div>
+        </div>
+        <div id="modeToast" class="hidden px-gutter-md py-2 rounded bg-surface-container-lowest border border-champagne-gold font-label text-label-md text-primary whitespace-nowrap">
+          Mode selected
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Shared Customer Footer -->
+  <footer class="bg-soft-cream border-t border-soft-border py-section-sm">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin grid grid-cols-1 md:grid-cols-4 gap-gutter-xl">
+      <div class="md:col-span-2 flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-8 h-8 rounded-full bg-surface border border-champagne-gold flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">flare</span>
+          </span>
+          <span class="font-display text-headline-md text-on-surface">EveNexa</span>
+        </div>
+        <p class="font-body text-body-md text-on-surface-variant max-w-md">
+          Curated Food &amp; Catering, Decoration, Lighting, and Sound System services for customer-arranged venues across India. EveNexa does not book venues.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <h3 class="font-title text-title-md text-on-surface">Planning</h3>
+        <a href="#choose-mode" class="font-body text-body-md text-on-surface-variant hover:text-primary">Plan Your Event</a>
+        <a href="../homepage/EveNexaHomepage.html#services" class="font-body text-body-md text-on-surface-variant hover:text-primary">Our Four Services</a>
+        <a href="../homepage/EveNexaHomepage.html#how-it-works" class="font-body text-body-md text-on-surface-variant hover:text-primary">How It Works</a>
+        <a href="#login" class="font-body text-body-md text-on-surface-variant hover:text-primary">Customer Portal</a>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <h3 class="font-title text-title-md text-on-surface">Concierge Desk</h3>
+        <p class="font-body text-body-md text-on-surface-variant">concierge@evenexa.in</p>
+        <p class="font-mono text-mono-md text-on-surface-variant tabular-nums">+91 80 4123 8900</p>
+        <p class="font-body text-body-md text-on-surface-variant text-balance">Indiranagar, Bengaluru · Panampilly Nagar, Kochi</p>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin mt-gutter-xl pt-gutter-lg border-t border-soft-border flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+      <p class="font-body text-body-md text-on-surface-variant">© 2026 EveNexa Celebrations Pvt. Ltd. All rights reserved.</p>
+      <div class="flex items-center gap-gutter-lg">
+        <a href="#terms" class="font-body text-body-md text-on-surface-variant hover:text-primary">Terms of Service</a>
+        <a href="#privacy" class="font-body text-body-md text-on-surface-variant hover:text-primary">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const toggle = document.getElementById('mobileMenuToggle');
+    const menu = document.getElementById('mobileMenu');
+    if (toggle && menu) {
+      toggle.addEventListener('click', () => {
+        const isHidden = menu.classList.contains('hidden');
+        menu.classList.toggle('hidden');
+        toggle.setAttribute('aria-expanded', String(isHidden));
+      });
+    }
+
+    function selectMode(mode) {
+      const toast = document.getElementById('modeToast');
+      if (toast) {
+        toast.textContent = mode === 'manual'
+          ? 'Starting Manual Planning...'
+          : 'Launching EveNexa AI Assistant...';
+        toast.classList.remove('hidden');
+      }
+      try {
+        sessionStorage.setItem('evenexa_planning_mode', mode);
+      } catch (e) {}
+    }
+  </script>
+
+
+</body></html>

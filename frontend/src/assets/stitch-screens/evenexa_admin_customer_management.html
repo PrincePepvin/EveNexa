@@ -1,0 +1,231 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Management — EveNexa Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ivory': '#FAF8F2',
+        'soft-cream': '#F3EFE5',
+        'champagne-gold': '#C5A46D',
+        'charcoal': '#292723',
+        'warm-grey': '#77736B',
+        'soft-border': '#E9E2D5',
+        'primary': '#755A2A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#C5A46D',
+        'on-primary-container': '#292723',
+        'secondary': '#6B5C46',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F3EFE5',
+        'on-secondary-container': '#292723',
+        'surface': '#FAF8F2',
+        'on-surface': '#292723',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3EFE5',
+        'surface-container': '#EDE7DA',
+        'surface-container-high': '#E9E2D5',
+        'surface-variant': '#F3EFE5',
+        'on-surface-variant': '#5C5851',
+        'outline': '#77736B',
+        'outline-variant': '#E9E2D5',
+        'success': '#2E6B4E',
+        'on-success': '#FFFFFF',
+        'success-container': '#E6F2EC',
+        'on-success-container': '#1E4A35',
+        'warning': '#9A6715',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FBF1DF',
+        'on-warning-container': '#6B4509',
+        'error': '#A62B2B',
+        'on-error': '#FFFFFF',
+        'error-container': '#FBEAEA',
+        'on-error-container': '#7A1C1C',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md': ['42px', { lineHeight: '48px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md-mobile': ['30px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Lato:wght@400;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Shared Admin Sidebar -->
+  <aside class="hidden lg:flex w-64 bg-soft-cream border-r border-soft-border min-h-[1024px] flex-col justify-between p-gutter-lg shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col gap-gutter-lg">
+      <div class="flex items-center gap-gutter-sm pb-gutter-md border-b border-soft-border">
+        <span class="w-9 h-9 rounded-full bg-surface border border-champagne-gold flex items-center justify-center text-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">flare</span>
+        </span>
+        <div>
+          <span class="font-display text-headline-md text-on-surface block leading-none">EveNexa</span>
+          <span class="font-label text-label-md text-primary">Admin Console</span>
+        </div>
+      </div>
+
+      <nav aria-label="Admin Navigation" class="flex flex-col gap-1">
+        <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="../admin-calendar/AdminCalendar.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_month</span>
+          <span>Calendar</span>
+        </a>
+        <a href="../admin-bookings/AdminBookings.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">event_note</span>
+          <span>Bookings</span>
+        </a>
+        <a href="#" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded bg-champagne-gold text-charcoal font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span>
+          <span>Customers</span>
+        </a>
+      </nav>
+    </div>
+
+    <a href="../admin-login/AdminLogin.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded border border-soft-border bg-surface text-on-surface hover:border-champagne-gold font-label text-label-lg">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+      <span>Sign Out</span>
+    </a>
+  </aside>
+
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="bg-surface border-b border-soft-border px-gutter-lg py-4 flex flex-wrap items-center justify-between gap-gutter-md">
+      <div>
+        <h1 class="font-headline text-headline-lg text-on-surface">Customer Management</h1>
+        <p class="font-body text-body-md text-on-surface-variant">View registered customer profiles, contact info, account status, and booking history.</p>
+      </div>
+      <input type="search" placeholder="Search customer name or mobile..." class="rounded bg-surface-container-lowest border border-soft-border px-3 py-2 font-body text-body-md text-on-surface">
+    </header>
+
+    <main class="p-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+      <section class="lg:col-span-7 bg-surface-container-lowest border border-soft-border rounded-xl shadow-sm overflow-hidden">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-soft-border bg-soft-cream font-label text-label-md text-on-surface-variant uppercase">
+              <th class="px-gutter-md py-3">Customer</th>
+              <th class="px-gutter-md py-3">Mobile</th>
+              <th class="px-gutter-md py-3">Bookings</th>
+              <th class="px-gutter-md py-3">Status</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-soft-border font-body text-body-md">
+            <tr class="bg-soft-cream">
+              <td class="px-gutter-md py-3.5">
+                <p class="font-title text-title-md text-on-surface">Ananya Krishnan</p>
+                <p class="text-on-surface-variant">ananya@example.in</p>
+              </td>
+              <td class="px-gutter-md py-3.5 font-mono text-mono-md tabular-nums">+91 98450 12345</td>
+              <td class="px-gutter-md py-3.5 font-mono tabular-nums">3</td>
+              <td class="px-gutter-md py-3.5"><span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md">Active</span></td>
+            </tr>
+            <tr>
+              <td class="px-gutter-md py-3.5">
+                <p class="font-title text-title-md text-on-surface">Suresh Iyer</p>
+                <p class="text-on-surface-variant">suresh.iyer@example.in</p>
+              </td>
+              <td class="px-gutter-md py-3.5 font-mono text-mono-md tabular-nums">+91 98401 55210</td>
+              <td class="px-gutter-md py-3.5 font-mono tabular-nums">2</td>
+              <td class="px-gutter-md py-3.5"><span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md">Active</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <aside class="lg:col-span-5 bg-surface-container-lowest border border-champagne-gold rounded-xl p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between pb-gutter-sm border-b border-soft-border">
+          <h2 class="font-headline text-headline-md text-on-surface">Ananya Krishnan</h2>
+          <span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md">Active</span>
+        </div>
+
+        <div class="flex flex-col gap-1 font-body text-body-md text-on-surface-variant">
+          <p><strong class="text-on-surface">Email:</strong> ananya@example.in</p>
+          <p><strong class="text-on-surface">Mobile:</strong> +91 98450 12345</p>
+          <p><strong class="text-on-surface">City:</strong> Kochi, Kerala</p>
+        </div>
+
+        <div class="pt-gutter-sm border-t border-soft-border flex flex-col gap-gutter-xs">
+          <h3 class="font-title text-title-md text-on-surface">Booking History</h3>
+          <div class="bg-soft-cream rounded p-gutter-sm flex justify-between font-body text-body-md">
+            <span>EVX-2026-0842 · Wedding</span>
+            <span class="font-mono tabular-nums">₹4,85,000</span>
+          </div>
+          <div class="bg-soft-cream rounded p-gutter-sm flex justify-between font-body text-body-md">
+            <span>EVX-2026-0519 · Anniversary</span>
+            <span class="font-mono tabular-nums">₹1,62,000</span>
+          </div>
+        </div>
+      </aside>
+
+    </main>
+  </div>
+
+
+
+</body></html>

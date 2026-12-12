@@ -1,0 +1,418 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food &amp; Catering Customization — EveNexa</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ivory': '#FAF8F2',
+        'soft-cream': '#F3EFE5',
+        'champagne-gold': '#C5A46D',
+        'charcoal': '#292723',
+        'warm-grey': '#77736B',
+        'soft-border': '#E9E2D5',
+        'primary': '#755A2A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#C5A46D',
+        'on-primary-container': '#292723',
+        'secondary': '#6B5C46',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F3EFE5',
+        'on-secondary-container': '#292723',
+        'surface': '#FAF8F2',
+        'on-surface': '#292723',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3EFE5',
+        'surface-container': '#EDE7DA',
+        'surface-container-high': '#E9E2D5',
+        'surface-variant': '#F3EFE5',
+        'on-surface-variant': '#5C5851',
+        'outline': '#77736B',
+        'outline-variant': '#E9E2D5',
+        'success': '#2E6B4E',
+        'on-success': '#FFFFFF',
+        'success-container': '#E6F2EC',
+        'on-success-container': '#1E4A35',
+        'warning': '#9A6715',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FBF1DF',
+        'on-warning-container': '#6B4509',
+        'error': '#A62B2B',
+        'on-error': '#FFFFFF',
+        'error-container': '#FBEAEA',
+        'on-error-container': '#7A1C1C',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md': ['42px', { lineHeight: '48px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md-mobile': ['30px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Lato:wght@400;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Task Flow Header -->
+  <header class="sticky top-0 z-40 bg-surface border-b border-soft-border">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin h-20 flex items-center justify-between gap-gutter-md">
+      <a href="../homepage/EveNexaHomepage.html" class="flex items-center gap-gutter-sm">
+        <span class="w-9 h-9 rounded-full bg-soft-cream border border-champagne-gold flex items-center justify-center text-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">flare</span>
+        </span>
+        <span class="font-display text-headline-md text-on-surface tracking-tight">EveNexa</span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-gutter-sm">
+        <span class="font-label text-label-md text-primary bg-soft-cream px-3 py-1 rounded-full border border-champagne-gold">
+          Manual Planning · Step 5 of 6
+        </span>
+      </div>
+
+      <div class="flex items-center gap-gutter-md">
+        <span class="hidden sm:inline-flex items-center gap-1.5 font-label text-label-md text-on-surface-variant">
+          <span class="material-symbols-outlined text-title-md text-success" aria-hidden="true">cloud_done</span>
+          <span>Progress saved</span>
+        </span>
+        <a href="../customer-dashboard/CustomerDashboard.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary">
+          Save &amp; Exit
+        </a>
+      </div>
+    </div>
+
+    <div class="bg-soft-cream border-t border-soft-border">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-2.5 flex items-center justify-between gap-gutter-sm overflow-x-auto">
+        <a href="../event-category/EventCategory.html" class="font-label text-label-md text-on-surface-variant hover:text-primary whitespace-nowrap">1. Category</a>
+        <span class="text-outline">/</span>
+        <a href="../event-details/EventDetails.html" class="font-label text-label-md text-on-surface-variant hover:text-primary whitespace-nowrap">2. Details</a>
+        <span class="text-outline">/</span>
+        <a href="../customer-venue/CustomerVenueDetails.html" class="font-label text-label-md text-on-surface-variant hover:text-primary whitespace-nowrap">3. Your Venue</a>
+        <span class="text-outline">/</span>
+        <a href="../service-selection/ServiceSelection.html" class="font-label text-label-md text-on-surface-variant hover:text-primary whitespace-nowrap">4. Services</a>
+        <span class="text-outline">/</span>
+        <span class="font-label text-label-md text-primary whitespace-nowrap">5. Customize Food &amp; Catering</span>
+        <span class="text-outline">/</span>
+        <span class="font-label text-label-md text-on-surface-variant whitespace-nowrap">6. Review</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 py-section-sm">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-lg">
+
+      <!-- Heading & Guest Count Control -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs max-w-2xl">
+          <span class="font-label text-label-md text-primary uppercase tracking-wider">Service 01 · Food &amp; Catering</span>
+          <h1 class="font-display text-display-md-mobile md:text-display-md text-on-surface">
+            Customize Your Celebration Menu
+          </h1>
+          <p class="font-body text-body-md text-on-surface-variant">
+            Filter by meal course and dietary preference. Illustrative per-person rates are shown below; final rates come from admin-configured menu pricing.
+          </p>
+        </div>
+
+        <div class="bg-surface-container-lowest border border-soft-border rounded-lg p-gutter-md flex items-center gap-gutter-md">
+          <label for="guestCountInput" class="font-label text-label-lg text-on-surface whitespace-nowrap">Guest Count:</label>
+          <input id="guestCountInput" type="number" min="10" max="5000" value="100" oninput="recalcFood()" class="w-28 rounded bg-surface border border-soft-border px-3 py-2 font-mono text-mono-md text-on-surface focus:border-champagne-gold focus:ring-1 focus:ring-champagne-gold focus:outline-none tabular-nums">
+        </div>
+      </div>
+
+      <!-- Category Tabs & Dietary Filter -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md pb-gutter-md border-b border-soft-border">
+        <div class="flex items-center gap-gutter-xs overflow-x-auto pb-1" role="tablist" aria-label="Menu Categories">
+          <button type="button" onclick="filterCategory(&#39;All&#39;, this)" class="cat-tab px-3.5 py-2 rounded-full bg-champagne-gold text-charcoal font-label text-label-md whitespace-nowrap cursor-pointer">All Courses</button>
+          <button type="button" onclick="filterCategory(&#39;Breakfast&#39;, this)" class="cat-tab px-3.5 py-2 rounded-full bg-surface-container-lowest border border-soft-border text-on-surface-variant hover:border-champagne-gold font-label text-label-md whitespace-nowrap cursor-pointer">Breakfast</button>
+          <button type="button" onclick="filterCategory(&#39;Lunch&#39;, this)" class="cat-tab px-3.5 py-2 rounded-full bg-surface-container-lowest border border-soft-border text-on-surface-variant hover:border-champagne-gold font-label text-label-md whitespace-nowrap cursor-pointer">Lunch</button>
+          <button type="button" onclick="filterCategory(&#39;Dinner&#39;, this)" class="cat-tab px-3.5 py-2 rounded-full bg-surface-container-lowest border border-soft-border text-on-surface-variant hover:border-champagne-gold font-label text-label-md whitespace-nowrap cursor-pointer">Dinner</button>
+          <button type="button" onclick="filterCategory(&#39;Starters&#39;, this)" class="cat-tab px-3.5 py-2 rounded-full bg-surface-container-lowest border border-soft-border text-on-surface-variant hover:border-champagne-gold font-label text-label-md whitespace-nowrap cursor-pointer">Starters</button>
+          <button type="button" onclick="filterCategory(&#39;Main Course&#39;, this)" class="cat-tab px-3.5 py-2 rounded-full bg-surface-container-lowest border border-soft-border text-on-surface-variant hover:border-champagne-gold font-label text-label-md whitespace-nowrap cursor-pointer">Main Course</button>
+          <button type="button" onclick="filterCategory(&#39;Snacks&#39;, this)" class="cat-tab px-3.5 py-2 rounded-full bg-surface-container-lowest border border-soft-border text-on-surface-variant hover:border-champagne-gold font-label text-label-md whitespace-nowrap cursor-pointer">Snacks</button>
+          <button type="button" onclick="filterCategory(&#39;Desserts&#39;, this)" class="cat-tab px-3.5 py-2 rounded-full bg-surface-container-lowest border border-soft-border text-on-surface-variant hover:border-champagne-gold font-label text-label-md whitespace-nowrap cursor-pointer">Desserts</button>
+          <button type="button" onclick="filterCategory(&#39;Beverages&#39;, this)" class="cat-tab px-3.5 py-2 rounded-full bg-surface-container-lowest border border-soft-border text-on-surface-variant hover:border-champagne-gold font-label text-label-md whitespace-nowrap cursor-pointer">Beverages</button>
+        </div>
+
+        <div class="flex items-center gap-gutter-xs shrink-0">
+          <button type="button" onclick="filterDiet(&#39;All&#39;, this)" class="diet-tab px-3 py-1.5 rounded bg-soft-cream border border-champagne-gold text-primary font-label text-label-md cursor-pointer">All</button>
+          <button type="button" onclick="filterDiet(&#39;Veg&#39;, this)" class="diet-tab px-3 py-1.5 rounded bg-surface-container-lowest border border-soft-border text-on-surface-variant font-label text-label-md cursor-pointer">Veg</button>
+          <button type="button" onclick="filterDiet(&#39;Non-Veg&#39;, this)" class="diet-tab px-3 py-1.5 rounded bg-surface-container-lowest border border-soft-border text-on-surface-variant font-label text-label-md cursor-pointer">Non-Veg</button>
+        </div>
+      </div>
+
+      <!-- Main Grid: Menu Items + Selected Food Summary -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Food Items Grid -->
+        <div id="foodGrid" class="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+
+          <!-- Item 1 -->
+          <article data-category="Starters" data-diet="Veg" data-price="180" data-name="Paneer Tikka &amp; Mint Platter" class="food-card bg-surface-container-lowest border border-champagne-gold rounded-xl overflow-hidden shadow-sm flex flex-col justify-between">
+            <div>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAGg6LNLIjsBeqij4wzP0u_63ETsGTY3_QLV9NK0i2deogLGZ_GYCIb1uwtAT5xAnzDPcPWhfmeLZJm4arhP2UnKDEcAUO5jUMO6YAlzrcHq6chVD9SsrrNkNN-_pdkzkY3GwV_gj73Fx4XXZo4mSD4T8syLE7LMEa3TtoBl59aZ71Mab6OSj_iTRsDk0v96DcgPdGSzWnpWWRcHw1Xuy1MF8cuyR5rgA7hTXEhmWIrZRwhAPQPvC8" alt="Paneer Tikka and Mint Platter" class="w-full h-44 object-cover">
+              <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md">Veg · Starters</span>
+                  <span class="font-mono text-mono-md text-primary tabular-nums">₹180 / person</span>
+                </div>
+                <h2 class="font-title text-title-lg text-on-surface">Paneer Tikka &amp; Mint Platter</h2>
+                <p class="font-body text-body-md text-on-surface-variant">Char-grilled malai paneer skewers served with fresh coriander-mint chutney.</p>
+              </div>
+            </div>
+            <div class="p-gutter-md pt-0 flex items-center justify-between gap-gutter-sm">
+              <button type="button" onclick="toggleFood(this, 180, &#39;Paneer Tikka &amp; Mint Platter&#39;)" class="food-toggle w-full py-2.5 rounded bg-champagne-gold text-charcoal font-label text-label-lg cursor-pointer transition-colors duration-state-change ease-state-change">
+                Added to Menu
+              </button>
+            </div>
+          </article>
+
+          <!-- Item 2 -->
+          <article data-category="Lunch" data-diet="Veg" data-price="320" data-name="Traditional Royal Sadya" class="food-card bg-surface-container-lowest border border-soft-border rounded-xl overflow-hidden shadow-sm flex flex-col justify-between">
+            <div>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAXGEZLjKUurajhMSkYl6HDcHUSgTVuvD58sbBBlE0A8vRkHLj0yA70XQw4eHHg_JJqj3nNwOMPPMlhG5O6b4mdUfxDV2LM7JFP3dB1cwdZ_kSw85DpTcC_aousRXgLgP1l1fHERT8CjoMwiVkD2wCHkQRMw3XtAI0UBeSjF21Njdlr0qfghggDHiJjrAAZ3J8Trt7xBnccYRbjXHVemYRuwLAEjuCeSnnytih_mTGubWui4g" alt="Traditional Royal Sadya" class="w-full h-44 object-cover">
+              <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md">Veg · Lunch</span>
+                  <span class="font-mono text-mono-md text-primary tabular-nums">₹320 / person</span>
+                </div>
+                <h2 class="font-title text-title-lg text-on-surface">Traditional Royal Sadya</h2>
+                <p class="font-body text-body-md text-on-surface-variant">22-course banana-leaf feast with avial, sambar, thoran, and ada pradhaman.</p>
+              </div>
+            </div>
+            <div class="p-gutter-md pt-0 flex items-center justify-between gap-gutter-sm">
+              <button type="button" onclick="toggleFood(this, 320, &#39;Traditional Royal Sadya&#39;)" class="food-toggle w-full py-2.5 rounded bg-surface border border-soft-border hover:border-champagne-gold text-on-surface font-label text-label-lg cursor-pointer transition-colors duration-state-change ease-state-change">
+                Add Item
+              </button>
+            </div>
+          </article>
+
+          <!-- Item 3 -->
+          <article data-category="Dinner" data-diet="Non-Veg" data-price="420" data-name="Saffron Malabar Dum Biryani" class="food-card bg-surface-container-lowest border border-soft-border rounded-xl overflow-hidden shadow-sm flex flex-col justify-between">
+            <div>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCOTCcPle9CFYl__nw82o8weHXEoQG7L5lctc8WUj7662_EMdD3-4sfqRNlqFn1JGOm3wRzNkLohU3yXIp9O36C3pr8bKQOr2VU-9Yrac9-NTujQluGXE8VlXLLUGqRd_51bG8Dyn6OBB_eMPCmglJ2En_2FSXAyYhY8UUL90MEYZBsYY7iHiZdqGg2rLNVv1O5Odu7kOYVjc61_ja2a3HRhHR2N-1KMzmO7GBPrBhXS0EMgHKT7Q" alt="Saffron Malabar Dum Biryani" class="w-full h-44 object-cover">
+              <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-md">Non-Veg · Dinner</span>
+                  <span class="font-mono text-mono-md text-primary tabular-nums">₹420 / person</span>
+                </div>
+                <h2 class="font-title text-title-lg text-on-surface">Saffron Malabar Dum Biryani</h2>
+                <p class="font-body text-body-md text-on-surface-variant">Slow-cooked fragrant jeerakasala rice layered with spiced chicken, raita, and pickle.</p>
+              </div>
+            </div>
+            <div class="p-gutter-md pt-0 flex items-center justify-between gap-gutter-sm">
+              <button type="button" onclick="toggleFood(this, 420, &#39;Saffron Malabar Dum Biryani&#39;)" class="food-toggle w-full py-2.5 rounded bg-surface border border-soft-border hover:border-champagne-gold text-on-surface font-label text-label-lg cursor-pointer transition-colors duration-state-change ease-state-change">
+                Add Item
+              </button>
+            </div>
+          </article>
+
+          <!-- Item 4 -->
+          <article data-category="Desserts" data-diet="Veg" data-price="140" data-name="Artisanal Mithai &amp; Rasmalai" class="food-card bg-surface-container-lowest border border-soft-border rounded-xl overflow-hidden shadow-sm flex flex-col justify-between">
+            <div>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB01XfMy5Cd8r72mystbwdMS8zfxaJWMO3plx-bhJY47KEeUgW7drZgh14n549vdxb3Af1r68_tghTB8DRDjCyjWFiFadiCK1d4xw60hqDBz0KKgwBN4_nnM5cbt1ElXaI3hUFT0em6OejdIra4Ffc0PjYfl5_tNs5KFCHjiqFzaSKzcK1wiszKy2LZPtD2Yh7t7Y5_EZJUktTWeESH86DpGEnNppbsqciacYEbosFWMPS0knu5MZaN" alt="Artisanal Mithai and Rasmalai" class="w-full h-44 object-cover">
+              <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md">Veg · Desserts</span>
+                  <span class="font-mono text-mono-md text-primary tabular-nums">₹140 / person</span>
+                </div>
+                <h2 class="font-title text-title-lg text-on-surface">Artisanal Mithai &amp; Rasmalai</h2>
+                <p class="font-body text-body-md text-on-surface-variant">Warm saffron gulab jamun paired with chilled pistachio rasmalai.</p>
+              </div>
+            </div>
+            <div class="p-gutter-md pt-0 flex items-center justify-between gap-gutter-sm">
+              <button type="button" onclick="toggleFood(this, 140, &#39;Artisanal Mithai &amp; Rasmalai&#39;)" class="food-toggle w-full py-2.5 rounded bg-surface border border-soft-border hover:border-champagne-gold text-on-surface font-label text-label-lg cursor-pointer transition-colors duration-state-change ease-state-change">
+                Add Item
+              </button>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Sticky Selected Food Summary -->
+        <aside class="lg:col-span-4 bg-surface-container-lowest border border-champagne-gold rounded-xl p-gutter-lg shadow-sm flex flex-col gap-gutter-md lg:sticky lg:top-36">
+          <div class="flex items-center justify-between pb-gutter-sm border-b border-soft-border">
+            <h2 class="font-headline text-headline-md text-on-surface">Selected Food Summary</h2>
+            <span id="summaryGuestBadge" class="font-mono text-mono-md text-primary bg-soft-cream px-2.5 py-1 rounded-full border border-soft-border tabular-nums">100 Guests</span>
+          </div>
+
+          <ul id="selectedFoodList" class="flex flex-col divide-y divide-soft-border">
+            <li class="py-2.5 flex items-center justify-between gap-gutter-sm">
+              <div>
+                <p class="font-title text-title-md text-on-surface">Paneer Tikka &amp; Mint Platter</p>
+                <p class="font-mono text-mono-md text-on-surface-variant tabular-nums">100 × ₹180 / person</p>
+              </div>
+              <span class="font-mono text-mono-md text-on-surface tabular-nums">₹18,000</span>
+            </li>
+          </ul>
+
+          <div class="bg-soft-cream rounded-lg p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-lg text-on-surface">Food &amp; Catering Subtotal</span>
+            <span id="foodSubtotal" class="font-display text-headline-lg text-on-surface tabular-nums">₹18,000</span>
+          </div>
+
+          <p class="font-body text-body-md text-on-surface-variant">
+            Illustrative calculation: <span id="formulaHint" class="font-mono text-mono-md text-primary tabular-nums">100 guests × ₹180 = ₹18,000</span>.
+          </p>
+
+          <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-soft-border">
+            <a href="../decoration-customization/DecorationCustomization.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-xs bg-champagne-gold text-charcoal hover:bg-primary hover:text-on-primary px-gutter-lg py-3 rounded transition-colors duration-state-change ease-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Save &amp; Continue to Decoration</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+
+            <a href="../service-selection/ServiceSelection.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-gutter-xs bg-surface-container-lowest text-on-surface border border-soft-border hover:border-champagne-gold px-gutter-lg py-3 rounded transition-colors duration-state-change ease-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Back to Services</span>
+            </a>
+          </div>
+        </aside>
+
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    let activeCat = 'All';
+    let activeDiet = 'All';
+    const selectedItems = new Map([['Paneer Tikka & Mint Platter', 180]]);
+
+    function applyFilters() {
+      document.querySelectorAll('.food-card').forEach((card) => {
+        const catMatch = activeCat === 'All' || card.dataset.category === activeCat;
+        const dietMatch = activeDiet === 'All' || card.dataset.diet === activeDiet;
+        card.classList.toggle('hidden', !(catMatch && dietMatch));
+      });
+    }
+
+    function filterCategory(cat, btn) {
+      activeCat = cat;
+      document.querySelectorAll('.cat-tab').forEach((b) => {
+        b.classList.remove('bg-champagne-gold', 'text-charcoal');
+        b.classList.add('bg-surface-container-lowest', 'border', 'border-soft-border', 'text-on-surface-variant');
+      });
+      btn.classList.add('bg-champagne-gold', 'text-charcoal');
+      btn.classList.remove('bg-surface-container-lowest', 'border', 'border-soft-border', 'text-on-surface-variant');
+      applyFilters();
+    }
+
+    function filterDiet(diet, btn) {
+      activeDiet = diet;
+      document.querySelectorAll('.diet-tab').forEach((b) => {
+        b.classList.remove('bg-soft-cream', 'border-champagne-gold', 'text-primary');
+        b.classList.add('bg-surface-container-lowest', 'border-soft-border', 'text-on-surface-variant');
+      });
+      btn.classList.add('bg-soft-cream', 'border-champagne-gold', 'text-primary');
+      btn.classList.remove('bg-surface-container-lowest', 'border-soft-border', 'text-on-surface-variant');
+      applyFilters();
+    }
+
+    function toggleFood(btn, price, name) {
+      const card = btn.closest('.food-card');
+      if (selectedItems.has(name)) {
+        selectedItems.delete(name);
+        card.classList.remove('border-champagne-gold');
+        card.classList.add('border-soft-border');
+        btn.classList.remove('bg-champagne-gold', 'text-charcoal');
+        btn.classList.add('bg-surface', 'border', 'border-soft-border', 'text-on-surface');
+        btn.textContent = 'Add Item';
+      } else {
+        selectedItems.set(name, price);
+        card.classList.remove('border-soft-border');
+        card.classList.add('border-champagne-gold');
+        btn.classList.add('bg-champagne-gold', 'text-charcoal');
+        btn.classList.remove('bg-surface', 'border', 'border-soft-border', 'text-on-surface');
+        btn.textContent = 'Added to Menu';
+      }
+      recalcFood();
+    }
+
+    function recalcFood() {
+      const guests = Math.max(10, parseInt(document.getElementById('guestCountInput').value || '100', 10));
+      document.getElementById('summaryGuestBadge').textContent = guests + ' Guests';
+      const list = document.getElementById('selectedFoodList');
+      list.innerHTML = '';
+      let total = 0;
+      let perGuestSum = 0;
+
+      if (selectedItems.size === 0) {
+        list.innerHTML = '<li class="py-3 font-body text-body-md text-on-surface-variant">No menu items selected yet.</li>';
+      } else {
+        selectedItems.forEach((price, name) => {
+          const lineTotal = guests * price;
+          total += lineTotal;
+          perGuestSum += price;
+          const li = document.createElement('li');
+          li.className = 'py-2.5 flex items-center justify-between gap-gutter-sm';
+          li.innerHTML = '<div><p class="font-title text-title-md text-on-surface">' + name + '</p><p class="font-mono text-mono-md text-on-surface-variant tabular-nums">' + guests + ' × ₹' + price.toLocaleString('en-IN') + ' / person</p></div><span class="font-mono text-mono-md text-on-surface tabular-nums">₹' + lineTotal.toLocaleString('en-IN') + '</span>';
+          list.appendChild(li);
+        });
+      }
+
+      document.getElementById('foodSubtotal').textContent = '₹' + total.toLocaleString('en-IN');
+      document.getElementById('formulaHint').textContent = guests + ' guests × ₹' + perGuestSum.toLocaleString('en-IN') + ' = ₹' + total.toLocaleString('en-IN');
+    }
+  </script>
+
+
+</body></html>
