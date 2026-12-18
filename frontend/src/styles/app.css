@@ -106,9 +106,14 @@ button, a { transition: color 180ms ease, background-color 180ms ease, border-co
 .profile-avatar { display: grid; width: 32px; height: 32px; place-items: center; border-radius: 50%; background: var(--surface-soft); color: var(--accent-ink); }
 .admin-identity { max-width: 180px; overflow: hidden; color: var(--muted); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
 
-.appearance-control { position: fixed; z-index: 2000; right: 18px; bottom: 18px; }
+.appearance-control { position: relative; z-index: 2000; flex: 0 0 auto; }
+.appearance-control--navbar { }
+.homepage-appearance-slot { display: inline-flex; flex: 0 0 auto; }
+.homepage-appearance-slot--mobile { display: flex; width: 100%; padding-top: 8px; border-top: 1px solid var(--border); }
+.homepage-appearance-slot--mobile .appearance-control { width: 100%; }
+.homepage-appearance-slot--mobile .appearance-toggle { width: 100%; justify-content: center; }
 .appearance-toggle { display: flex; min-height: 42px; align-items: center; gap: 8px; padding: 0 15px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--ink); box-shadow: 0 6px 22px rgba(34, 30, 20, .14); cursor: pointer; font-size: 13px; font-weight: 700; }
-.appearance-panel { position: absolute; right: 0; bottom: calc(100% + 10px); display: grid; width: 230px; gap: 5px; padding: 12px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); color: var(--ink); box-shadow: 0 12px 32px rgba(34, 30, 20, .16); }
+.appearance-panel { position: absolute; z-index: 2100; right: 0; top: calc(100% + 10px); display: grid; width: 230px; gap: 5px; padding: 12px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); color: var(--ink); box-shadow: 0 12px 32px rgba(34, 30, 20, .16); }
 .appearance-panel strong { padding: 5px 8px 8px; font-size: 13px; }
 .appearance-mode-toggle { display: flex; align-items: center; justify-content: space-between; padding: 9px 8px; border: 0; border-radius: 8px; background: transparent; color: var(--ink); cursor: pointer; font-size: 13px; text-align: left; }
 .appearance-mode-toggle:hover { background: var(--surface-soft); }
@@ -204,7 +209,6 @@ html[data-theme="dark"] .homepage-login-link { background: var(--surface-soft); 
   .nav-action { min-height: 36px; padding: 7px 10px; }
   .profile-link { font-size: 12px; }
   .admin-identity { display: none; }
-  .appearance-control { right: 10px; bottom: 10px; }
   .appearance-toggle { min-height: 38px; padding: 0 12px; }
   .instructions-page { padding-top: 34px; padding-bottom: 80px; }
   .instructions-steps { grid-template-columns: 1fr; }

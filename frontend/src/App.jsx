@@ -3,16 +3,11 @@ import { screens } from './data/screens.js';
 import { resolveRoute } from './routes/index.js';
 import CustomerLayout from './layouts/CustomerLayout.jsx';
 import AdminLayout from './layouts/AdminLayout.jsx';
+import { themes } from './components/common/AppearanceControl.jsx';
 
 const CUSTOMER_SESSION_KEY = 'evenexa-customer-session';
 const ADMIN_SESSION_KEY = 'evenexa-admin-session';
 const THEME_KEY = 'evenexa-theme';
-const themes = [
-  { id: 'ivory', label: 'Ivory & Champagne', mode: 'light' },
-  { id: 'light', label: 'Soft Light', mode: 'light' },
-  { id: 'dark', label: 'Midnight', mode: 'dark' },
-  { id: 'sage', label: 'Sage & Stone', mode: 'light' },
-];
 
 function readSession(key) {
   try {
@@ -20,36 +15,6 @@ function readSession(key) {
   } catch {
     return null;
   }
-}
-
-function AppearanceControl({ theme, setTheme }) {
-  const [open, setOpen] = useState(false);
-  return <div className="appearance-control">
-    {open && <div className="appearance-panel" role="group" aria-label="Choose appearance theme">
-      <strong>Appearance</strong>
-      <button
-        type="button"
-        className="appearance-mode-toggle"
-        aria-pressed={theme === 'dark'}
-        onClick={() => { setTheme(theme === 'dark' ? 'ivory' : 'dark'); setOpen(false); }}
-      >
-        <span>Dark mode</span><span className="appearance-switch" aria-hidden="true">{theme === 'dark' ? 'On' : 'Off'}</span>
-      </button>
-      {themes.map((option) => <button
-        key={option.id}
-        type="button"
-        className={theme === option.id ? 'appearance-option is-selected' : 'appearance-option'}
-        aria-pressed={theme === option.id}
-        onClick={() => { setTheme(option.id); setOpen(false); }}
-      >
-        <span className={`theme-swatch theme-swatch--${option.id}`} aria-hidden="true" />
-        {option.label}
-      </button>)}
-    </div>}
-    <button className="appearance-toggle" type="button" aria-expanded={open} onClick={() => setOpen(!open)}>
-      <span aria-hidden="true">◐</span> Appearance
-    </button>
-  </div>;
 }
 
 export default function App() {
@@ -133,18 +98,19 @@ export default function App() {
 
   return <div className="app-shell" data-theme={theme}>
     {screen.group === 'Admin'
-      ? <AdminLayout screen={screen} navigate={navigate} admin={admin} onLogout={logoutAdmin}>
-          <ActivePage screen={screen} navigate={navigate} onLogin={loginAdmin} adminSession={admin} />
+      ? <AdminLayout screen={screen} navigate={navigate} admin={admin} onLogout={logoutAdmin} theme={theme} setTheme={setTheme}>
+          <ActivePage screen={screen} navigate={navigate} onLogin={loginAdmin} adminSession={admin} theme={theme} setTheme={setTheme} />
         </AdminLayout>
-      : <CustomerLayout screen={screen} navigate={navigate} customer={customer} onLogout={logoutCustomer}>
+      : <CustomerLayout screen={screen} navigate={navigate} customer={customer} onLogout={logoutCustomer} theme={theme} setTheme={setTheme}>
           <ActivePage
             screen={screen}
             navigate={navigate}
             customerSession={customer}
             onCustomerLogin={loginCustomer}
             onCustomerLogout={logoutCustomer}
+            theme={theme}
+            setTheme={setTheme}
           />
         </CustomerLayout>}
-    <AppearanceControl theme={theme} setTheme={setTheme} />
   </div>;
 }

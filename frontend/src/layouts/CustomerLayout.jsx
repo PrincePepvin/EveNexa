@@ -1,3 +1,5 @@
+import AppearanceControl from '../components/common/AppearanceControl.jsx';
+
 const links = [
   ['Home', '/'],
   ['Services', '/#services'],
@@ -7,7 +9,7 @@ const links = [
   ['Instructions', '/customer/instructions'],
 ];
 
-export default function CustomerLayout({ children, screen, navigate, customer, onLogout }) {
+export default function CustomerLayout({ children, screen, navigate, customer, onLogout, theme, setTheme }) {
   if (screen.id === 'evenexa_homepage') return <div data-layout="customer">{children}</div>;
   return <div data-layout="customer">
     <header className="site-header">
@@ -29,6 +31,7 @@ export default function CustomerLayout({ children, screen, navigate, customer, o
           </button>
           <button type="button" className="nav-action nav-action--quiet" onClick={onLogout}>Logout</button>
         </> : <button type="button" className="nav-action" onClick={() => navigate('/customer/login')}>Login</button>}
+        <AppearanceControl theme={theme} setTheme={setTheme} />
       </div>
     </header>
     {children}

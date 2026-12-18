@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { createRoot } from 'react-dom/client';
 import { planningSteps, screens } from '../../data/screens.js';
+import AppearanceControl from '../common/AppearanceControl.jsx';
 
 const templates = import.meta.glob('../../assets/stitch-screens/evenexa_*.html', { query: '?raw', import: 'default' });
 
@@ -98,8 +100,31 @@ function parseTemplate(raw, screenId) {
     Array.from(node.attributes).filter((attribute) => /^on/i.test(attribute.name)).forEach((attribute) => node.removeAttribute(attribute.name));
   });
   doc.querySelectorAll('img').forEach((image) => {
-    if (/^https?:/i.test(image.getAttribute('src') || '')) {
-      const description = `${image.alt || ''} ${image.closest('section')?.textContent || ''}`.toLowerCase();
+    const description = (screenId === 'evenexa_homepage'
+      ? image.alt || ''
+      : `${image.alt || ''} ${image.closest('section')?.textContent || ''}`).toLowerCase();
+    if (screenId === 'evenexa_homepage') {
+      const kind = /wedding catering|catering buffet|biryani|food/.test(description) ? 'food'
+        : /stage decoration|decoration|floral/.test(description) ? 'decoration'
+          : /lighting|fairy light|uplighting/.test(description) ? 'lighting'
+            : /speaker|sound|audio|microphone/.test(description) ? 'sound'
+              : /luxury indian wedding|mandap|wedding reception/.test(description) ? 'celebration' : '';
+      const photoUrls = {
+        celebration: 'https://images.pexels.com/photos/169198/pexels-photo-169198.jpeg?auto=compress&cs=tinysrgb&w=1600',
+        food: 'https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg?auto=compress&cs=tinysrgb&w=1200',
+        decoration: 'https://images.pexels.com/photos/265856/pexels-photo-265856.jpeg?auto=compress&cs=tinysrgb&w=1200',
+        lighting: 'https://images.pexels.com/photos/1190297/pexels-photo-1190297.jpeg?auto=compress&cs=tinysrgb&w=1200',
+        sound: 'https://images.pexels.com/photos/164829/pexels-photo-164829.jpeg?auto=compress&cs=tinysrgb&w=1200',
+      };
+      if (kind) {
+        image.setAttribute('src', photoUrls[kind]);
+        image.dataset.fallbackSrc = `/images/evenexa-${kind}.svg`;
+        if (kind === 'celebration') {
+          image.loading = 'eager';
+          image.fetchPriority = 'high';
+        }
+      }
+    } else if (/^https?:/i.test(image.getAttribute('src') || '')) {
       const kind = /food|cater|dish|menu|paneer|biryani|sadya|dessert/.test(description) ? 'food'
         : /sound|speaker|audio|music|microphone/.test(description) ? 'sound'
           : /light|uplight|beam|fairy/.test(description) ? 'lighting'
@@ -116,22 +141,22 @@ function parseTemplate(raw, screenId) {
     const desktopActions = Array.from(headerRow?.children || []).find((child) => child.classList.contains('md:flex'));
     if (desktopActions) {
       desktopActions.querySelector('a[href="#login"]')?.remove();
-      if (brand && !headerRow.querySelector('#homepageAuth')) {
+      if (!desktopActions.querySelector('#homepageAuth')) {
         const login = doc.createElement('a');
         login.id = 'homepageAuth';
         login.href = '/customer/login';
         login.className = 'homepage-login-link';
         login.textContent = 'Login';
-        brand.after(login);
+        desktopActions.insertBefore(login, desktopActions.firstChild);
       }
-      if (brand && !headerRow.querySelector('#homepageDashboard')) {
+      if (!desktopActions.querySelector('#homepageDashboard')) {
         const dashboard = doc.createElement('a');
         dashboard.id = 'homepageDashboard';
         dashboard.href = '/customer/dashboard';
         dashboard.className = 'homepage-login-link';
         dashboard.textContent = 'Dashboard';
         dashboard.hidden = true;
-        headerRow.querySelector('#homepageAuth')?.after(dashboard);
+        desktopActions.querySelector('#homepageAuth')?.after(dashboard);
       }
     }
     const nav = doc.querySelector('header nav');
@@ -246,7 +271,7 @@ function selectPaymentMethod(root, button) {
   return key;
 }
 
-export default function StitchScreen({ screen, navigate, customerSession, onCustomerLogin, onCustomerLogout, onLogin }) {
+export default function StitchScreen({ screen, navigate, customerSession, onCustomerLogin, onCustomerLogout, onLogin, theme, setTheme }) {
   const rootRef = useRef(null);
   const [toast, setToast] = useState('');
   const [source, setSource] = useState(null);
@@ -280,14 +305,36 @@ export default function StitchScreen({ screen, navigate, customerSession, onCust
   useEffect(() => {
     const root = rootRef.current;
     if (!root || source === null) return undefined;
+    const appearanceRoots = [];
     const onImageError = (event) => {
       const image = event.target;
       if (!(image instanceof HTMLImageElement) || image.dataset.fallbackApplied) return;
       image.dataset.fallbackApplied = 'true';
-      image.src = '/images/evenexa-celebration.svg';
+      image.src = image.dataset.fallbackSrc || '/images/evenexa-celebration.svg';
     };
     root.addEventListener('error', onImageError, true);
     if (screen.id === 'evenexa_homepage') {
+      const desktopActions = Array.from(root.querySelectorAll('header > div > div')).find((element) => element.className.includes('md:flex'));
+      if (desktopActions) {
+        const desktopSlot = document.createElement('div');
+        desktopSlot.className = 'homepage-appearance-slot';
+        desktopActions.append(desktopSlot);
+        const desktopRoot = createRoot(desktopSlot);
+        desktopRoot.render(<AppearanceControl theme={theme} setTheme={setTheme} />);
+        appearanceRoots.push(desktopRoot);
+      }
+      const mobileMenu = root.querySelector('#mobileMenu > div');
+      if (mobileMenu) {
+        const mobileSlot = document.createElement('div');
+        mobileSlot.className = 'homepage-appearance-slot homepage-appearance-slot--mobile';
+        const mobileActions = mobileMenu.querySelector('.pt-gutter-sm');
+        mobileActions?.append(mobileSlot);
+        if (mobileSlot.parentElement) {
+          const mobileRoot = createRoot(mobileSlot);
+          mobileRoot.render(<AppearanceControl theme={theme} setTheme={setTheme} />);
+          appearanceRoots.push(mobileRoot);
+        }
+      }
       const desktopLogin = root.querySelector('#homepageAuth');
       const desktopDashboard = root.querySelector('#homepageDashboard');
       root.querySelectorAll('#mobileMenu a[href="#login"], #mobileMenu a[href="/customer/login"], #mobileMenu a[href="/customer/profile"]').forEach((link) => {
@@ -587,8 +634,12 @@ export default function StitchScreen({ screen, navigate, customerSession, onCust
       root.removeEventListener('change', onInput);
       root.removeEventListener('submit', onSubmit);
       root.removeEventListener('click', onClick);
+      if (screen.id === 'evenexa_homepage') {
+        appearanceRoots.forEach((appearanceRoot) => appearanceRoot.unmount());
+        root.querySelectorAll('.homepage-appearance-slot').forEach((slot) => slot.remove());
+      }
     };
-  }, [screen, source, navigate, customerSession, onCustomerLogin, onCustomerLogout, onLogin]);
+  }, [screen, source, navigate, customerSession, onCustomerLogin, onCustomerLogout, onLogin, theme, setTheme]);
 
   return <>
     {source === null

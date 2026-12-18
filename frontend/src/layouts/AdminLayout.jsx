@@ -1,3 +1,5 @@
+import AppearanceControl from '../components/common/AppearanceControl.jsx';
+
 const links = [
   ['Dashboard', '/admin/dashboard'],
   ['Calendar', '/admin/calendar'],
@@ -13,7 +15,7 @@ const links = [
   ['Reports & Settings', '/admin/reports'],
 ];
 
-export default function AdminLayout({ children, screen, navigate, admin, onLogout }) {
+export default function AdminLayout({ children, screen, navigate, admin, onLogout, theme, setTheme }) {
   return <div data-layout="admin">
     {screen.id !== 'evenexa_admin_login' && <header className="site-header admin-site-header">
       <a className="site-brand" href="/admin/dashboard" onClick={(event) => { event.preventDefault(); navigate('/admin/dashboard'); }}>
@@ -28,6 +30,7 @@ export default function AdminLayout({ children, screen, navigate, admin, onLogou
       <div className="site-account">
         {admin?.email && <span className="admin-identity">{admin.email}</span>}
         <button type="button" className="nav-action nav-action--quiet" onClick={onLogout}>Logout</button>
+        <AppearanceControl theme={theme} setTheme={setTheme} />
       </div>
     </header>}
     {children}
